@@ -1,0 +1,54 @@
+Comparaison EI1 / EI2 a budget egal
+EI1 : glouton + recherche locale 1-1
+EI2 : GRASP (alpha = 0.8) + VND
+Budget par repetition (s) : 1.0
+
+Instance : pb_500rnd0100.dat ; EI1
+Valeur initiale EI1 : 306.0
+Valeur apres recherche locale 1-1 : 306.0
+Iterations totales : 16774
+
+Instance : pb_500rnd0100.dat ; EI2
+Valeur initiale moyenne avant VND : 313.9
+Valeur finale zmin / zmoy / zmax : 319 / 319.3 / 322
+Iterations totales : 13317
+
+Instance : pb_1000rnd0100.dat ; EI1
+Valeur initiale EI1 : 49.0
+Valeur apres recherche locale 1-1 : 49.0
+Iterations totales : 5688
+
+Instance : pb_1000rnd0100.dat ; EI2
+Valeur initiale moyenne avant VND : 67.0
+Valeur finale zmin / zmoy / zmax : 67 / 67.0 / 67
+Iterations totales : 1809
+
+Instance : pb_1000rnd0800.dat ; EI1
+Valeur initiale EI1 : 163.0
+Valeur apres recherche locale 1-1 : 163.0
+Iterations totales : 1229
+
+Instance : pb_1000rnd0800.dat ; EI2
+Valeur initiale moyenne avant VND : 168.0
+Valeur finale zmin / zmoy / zmax : 167 / 168.0 / 169
+Iterations totales : 1180
+
+Instance : pb_2000rnd0100.dat ; EI1
+Valeur initiale EI1 : 32.0
+Valeur apres recherche locale 1-1 : 32.0
+Iterations totales : 1077
+
+Instance : pb_2000rnd0100.dat ; EI2
+Valeur initiale moyenne avant VND : 20.0
+Valeur finale zmin / zmoy / zmax : 40 / 40.0 / 40
+Iterations totales : 406
+
+Instance : pb_2000rnd0800.dat ; EI1
+Valeur initiale EI1 : 119.0
+Valeur apres recherche locale 1-1 : 119.0
+Iterations totales : 416
+
+Instance : pb_2000rnd0800.dat ; EI2
+Valeur initiale moyenne avant VND : 124.8
+Valeur finale zmin / zmoy / zmax : 124 / 124.8 / 126
+Iterations totales : 407

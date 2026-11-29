@@ -1,78 +1,89 @@
-# =========================================================================== #
-# Compliant julia 1.x
+# ===========================================================================
+# Utilisation : julia main.jl EI1
+#               julia main.jl EI2
+#               julia main.jl PARAMETRES
+# Pour EI2 et PARAMETRES : julia main.jl EI2 1 10
 
-# Using the following packages
-using JuMP
-using LinearAlgebra
+using Distributed
 
-include("loadSPP.jl")
-include("setSPP.jl")
+repertoireCode = @__DIR__
+modeDemande = isempty(ARGS) ? "EI2" : uppercase(ARGS[1])
 
-function executerHeuristique(C, A)
-	conflits = trouverConflits(A)
-	x0 = construireSolutionInitiale(C, conflits)
-	x = rechercheLocale11(C, conflits, x0)
-	return (x0=x0, x=x)
+if modeDemande != "EI1" && modeDemande != "EI2" &&
+		modeDemande != "COMPARAISON" && modeDemande != "PARAMETRES"
+	error("Mode inconnu. Choisir EI1, EI2 ou PARAMETRES.")
 end
 
-function executerToutesInstances(repertoireData, cheminRapport)
-	fichiers = String[]
-	for nom in readdir(repertoireData)
-		chemin = joinpath(repertoireData, nom)
-		if isfile(chemin) && !startswith(nom, ".")
-			push!(fichiers, nom)
-		end
-	end
-	sort!(fichiers)
-	isempty(fichiers) && error("Aucun fichier d'instance trouve dans $repertoireData")
-
-	Cchauffe, Achauffe = loadSPP(joinpath(repertoireData, fichiers[1]))
-	executerHeuristique(Cchauffe, Achauffe)
-	GC.gc()
-
-	open(cheminRapport, "w") do rapport
-		println(rapport, "Rapport d'execution de l'heuristique SPP")
-		println(rapport, "Temps apres chauffe JIT ; chargement des instances exclu.")
-		println(rapport, "Temps mesure : conflits + construction dynamique + recherche locale 1-1.")
-		println(rapport, "Nombre d'instances : ", length(fichiers))
-
-		for nom in fichiers
-			C, A = loadSPP(joinpath(repertoireData, nom))
-			debut = time_ns()
-			resultat = executerHeuristique(C, A)
-			temps = (time_ns() - debut) / 1e9
-
-			m, n = size(A)
-			colonnesInitiales = findall(resultat.x0)
-			colonnesFinales = findall(resultat.x)
-			valeurInitiale = dot(C, resultat.x0)
-			valeurFinale = dot(C, resultat.x)
-			realisableInitiale = all(sum(A[i, j] * resultat.x0[j] for j in 1:n) <= 1 for i in 1:m)
-			realisableFinale = all(sum(A[i, j] * resultat.x[j] for j in 1:n) <= 1 for i in 1:m)
-			@assert realisableInitiale && realisableFinale "Solution non realisable pour $nom"
-
-			println(rapport, "\n============================================================")
-			println(rapport, "Instance : ", nom)
-			println(rapport, "Dimensions : ", m, " lignes x ", n, " colonnes")
-			println(rapport, "Temps heuristique (secondes) : ", temps)
-			println(rapport, "Solution initiale :")
-			println(rapport, "  Valeur : ", valeurInitiale)
-			println(rapport, "  Nombre de colonnes : ", length(colonnesInitiales))
-			println(rapport, "  Indices selectionnes : ", colonnesInitiales)
-			println(rapport, "  Realisable : ", realisableInitiale)
-			println(rapport, "Solution apres echange 1-1 :")
-			println(rapport, "  Valeur : ", valeurFinale)
-			println(rapport, "  Nombre de colonnes : ", length(colonnesFinales))
-			println(rapport, "  Indices selectionnes : ", colonnesFinales)
-			println(rapport, "  Realisable : ", realisableFinale)
-		end
-	end
-
-	return length(fichiers)
+if modeDemande == "EI1"
+	travailleurs = Int[]
+elseif modeDemande == "PARAMETRES"
+	# Les etudes de travailleurs doivent pouvoir en lancer jusqu'a cinq.
+	travailleurs = addprocs(5; exeflags="--project=$(Base.active_project())")
+else
+	# Pour les autres modes, on garde au plus trois processus de calcul.
+	nbTravailleurs = min(3, max(1, Sys.CPU_THREADS - 1))
+	travailleurs = addprocs(nbTravailleurs; exeflags="--project=$(Base.active_project())")
 end
 
-repertoireData = joinpath(@__DIR__, "Data")
-cheminRapport = joinpath(@__DIR__, "resultats_heuristique.txt")
-nombreInstances = executerToutesInstances(repertoireData, cheminRapport)
-println("Rapport cree : ", cheminRapport)
-println("Instances traitees : ", nombreInstances)
+# Les fonctions appelees par pmap doivent aussi etre chargees sur chaque processus.
+@everywhere begin
+	using JuMP
+	using LinearAlgebra
+	using Random
+
+	include(joinpath($repertoireCode, "loadSPP.jl"))
+	include(joinpath($repertoireCode, "setSPP.jl"))
+	include(joinpath($repertoireCode, "experiences.jl"))
+end
+
+function lireBudgetEtRepetitions()
+	budgetSecondes = 1.0
+	nbRepetitions = 10
+
+	if length(ARGS) >= 2
+		budgetSecondes = parse(Float64, ARGS[2])
+	end
+	if length(ARGS) >= 3
+		nbRepetitions = parse(Int, ARGS[3])
+	end
+
+	if budgetSecondes <= 0
+		error("Le budget doit etre positif.")
+	end
+	if nbRepetitions <= 0
+		error("Le nombre de repetitions doit etre positif.")
+	end
+
+	return budgetSecondes, nbRepetitions
+end
+
+function main()
+	repertoireData = joinpath(@__DIR__, "Data")
+
+	if modeDemande == "EI1"
+		cheminRapport = joinpath(@__DIR__, "resultats_EI1.txt")
+		lancerEI1(repertoireData, cheminRapport)
+	else
+		budgetSecondes, nbRepetitions = lireBudgetEtRepetitions()
+
+		if modeDemande == "PARAMETRES"
+			cheminRapport = joinpath(@__DIR__, "resultats_parametres.txt")
+			lancerEtudeParametres(repertoireData, cheminRapport, travailleurs,
+				budgetSecondes, nbRepetitions)
+		else
+			cheminRapport = joinpath(@__DIR__, "resultats_EI2.txt")
+			lancerComparaison(repertoireData, cheminRapport, travailleurs,
+				ALPHA_RECOMMANDE, budgetSecondes, nbRepetitions)
+		end
+	end
+
+	println("Rapport cree : ", cheminRapport)
+end
+
+try
+	main()
+finally
+	if !isempty(travailleurs)
+		rmprocs(travailleurs)
+	end
+end

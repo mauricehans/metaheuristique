@@ -1,45 +1,45 @@
-# metaSPPstu: solving the Set Packing Problem (student version)
-Implementation in Julia (compliant Julia v1.x) of tools related to the Set Packing Problem (SPP) for pedagogical purposes.
+# Resolution du Set Packing Problem
 
-This implementation is the base of an exercice of the course "metaheuristics".
+Projet Julia pour comparer deux methodes :
 
-------
+- **EI1** : construction gloutonne, puis recherche locale 1-1.
+- **EI2** : construction GRASP, puis VND dans l'ordre 2-1, 1-1, 0-1.
 
-Fonctionnalités des codes :
+## Lancer les experiences
 
-Eléments de soutien à l'implémentation en Julia v1.x des devoirs maison à réaliser dans le cadre du cours "métaheuristiques" en master 1 informatique". Révision pour l'année académique 2023-2024.
+Depuis le repertoire du projet :
 
-- `loadSPP.jl` : lecture d'une instance de SPP au format OR-library
-- `setSPP.jl` : construction d'un modèle JuMP de SPP
-- `getfname.jl`: collecte les noms de fichiers non cachés présents dans un répertoire donné
-- `experiment.jl`: protocole pour mener une expérimentation numérique avec sorties graphiques
+```text
+julia main.jl EI1
+julia main.jl EI2
+julia main.jl PARAMETRES
+```
 
-------
+EI2 compare les deux methodes avec un budget identique. Pour preciser le budget
+en secondes et le nombre de repetitions :
 
-Le répertoire `Data` contient une sélection d'instances numériques de SPP au format OR-library :
-- didactic.dat
-- pb_100rnd0100.dat 
-- pb_200rnd0100.dat 
-- pb_500rnd0100.dat
-- pb_1000rnd0100.dat
-- pb_2000rnd0100.dat
+```text
+julia main.jl EI2 1 10
+```
 
-------
+Le mode `PARAMETRES` teste les valeurs d'alpha de 0,0 a 1,0 par pas de 0,1 sur
+cinq tailles d'instance (100 a 2 000 variables, meme densite), puis compare 1,
+2, 3 et 5 processus de calcul. Il utilise aussi le budget et le nombre de
+repetitions s'ils sont fournis, par exemple `julia main.jl PARAMETRES 1 10`.
 
-Exemple d'utilisation (`main.jl`) avec chemins d'accès correspondant à une configuration standard sur macOS :
-- chargement de l'instance `didactic.dat` de SPP
-- résolution exacte d'une instance de SPP à l'aide du solveur MIP de GLPK
-- collecte des noms d'instances présentes dans le répertoire `Data`
+Dans GRASP, alpha mesure le niveau de greediness : 0 autorise tous les candidats
+dans la liste restreinte et 1 ne garde que ceux avec le meilleur score. L'alpha
+actuel pour la comparaison EI2 est defini dans `experiences.jl`.
 
-------
+## Fichiers principaux
 
-Exemple d'utilisation (`experiment.jl`) du protocole d'expérimentation sur un GRASP-SPP simulé :
+- `main.jl` : point d'entree et choix de l'experience.
+- `loadSPP.jl` : lecture des instances situees dans `Data/`.
+- `setSPP.jl` : conflits, constructions de solutions, recherches locales et
+  modele JuMP.
+- `experiences.jl` : executions EI1/EI2 et creation des rapports texte.
+- `getfname.jl` : utilitaire qui liste les fichiers non caches d'un repertoire.
 
-![terminal](https://github.com/xgandibleux/meta2017/blob/master/doc/terminal.jpg)
-
-![run](https://github.com/xgandibleux/meta2017/blob/master/doc/Examen_d'un_run.jpg)
-
-![analyse](https://github.com/xgandibleux/meta2017/blob/master/doc/bilan_tous_runs.jpg)
-
-![cput](https://github.com/xgandibleux/meta2017/blob/master/doc/bilan_CPUt_tous_runs.jpg)
-
+`experiment.jl` est une ancienne maquette pedagogique : elle genere des valeurs
+aleatoires et ne lance pas les algorithmes EI1 ou EI2. Elle n'est pas utilisee
+par `main.jl`.

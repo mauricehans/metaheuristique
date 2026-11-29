@@ -2,22 +2,32 @@
 # Loading an instance of SPP (format: OR-library)
 
 function loadSPP(fname)
-    f=open(fname)
-    # lecture du nbre de contraintes (m) et de variables (n)
-    m, n = parse.(Int, split(readline(f)) )
-    # lecture des n coefficients de la fonction economique et cree le vecteur d'entiers c
-    C = parse.(Int, split(readline(f)) )
-    # lecture des m contraintes et reconstruction de la matrice binaire A
-    A=zeros(Int, m, n)
-    for i=1:m
-        # lecture du nombre d'elements non nuls sur la contrainte i (non utilise)
-        readline(f)
-        # lecture des indices des elements non nuls sur la contrainte i
-        for valeur in split(readline(f))
-          j = parse(Int, valeur)
-          A[i,j]=1
+    open(fname, "r") do fichier
+        # La premiere ligne contient le nombre de contraintes et de variables.
+        dimensions = split(readline(fichier))
+        m = parse(Int, dimensions[1])
+        n = parse(Int, dimensions[2])
+
+        # La deuxieme ligne contient la valeur de chaque variable.
+        C = Int[]
+        for valeur in split(readline(fichier))
+            push!(C, parse(Int, valeur))
         end
+
+        # Chaque contrainte est decrite par son nombre d'elements puis leurs indices.
+        A = zeros(Int, m, n)
+        for i in 1:m
+            nombreElements = parse(Int, readline(fichier))
+            indices = split(readline(fichier))
+            if length(indices) != nombreElements
+                error("Nombre d'indices incorrect dans la contrainte $i de $fname.")
+            end
+            for valeur in indices
+                indice = parse(Int, valeur)
+                A[i, indice] = 1
+            end
+        end
+
+        return C, A
     end
-    close(f)
-    return C, A
 end

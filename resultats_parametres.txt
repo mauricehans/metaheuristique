@@ -1,0 +1,212 @@
+Etude des parametres GRASP + VND
+Budget par repetition (s) : 1.0
+Repetitions par configuration : 10
+
+1. Influence de alpha avec 3 travailleurs sur : ["pb_100rnd0100.dat", "pb_200rnd0100.dat", "pb_500rnd0100.dat", "pb_1000rnd0100.dat", "pb_2000rnd0100.dat"]
+
+Instance : pb_100rnd0100.dat ; alpha : 0.0
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.1
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.2
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.3
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.4
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.5
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.6
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.7
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.8
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 0.9
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_100rnd0100.dat ; alpha : 1.0
+zmin / zmoy / zmax : 372 / 372.0 / 372
+
+Instance : pb_200rnd0100.dat ; alpha : 0.0
+zmin / zmoy / zmax : 414 / 415.0 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.1
+zmin / zmoy / zmax : 415 / 415.2 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.2
+zmin / zmoy / zmax : 415 / 415.2 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.3
+zmin / zmoy / zmax : 415 / 415.8 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.4
+zmin / zmoy / zmax : 416 / 416.0 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.5
+zmin / zmoy / zmax : 416 / 416.0 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.6
+zmin / zmoy / zmax : 416 / 416.0 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.7
+zmin / zmoy / zmax : 416 / 416.0 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.8
+zmin / zmoy / zmax : 416 / 416.0 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 0.9
+zmin / zmoy / zmax : 416 / 416.0 / 416
+
+Instance : pb_200rnd0100.dat ; alpha : 1.0
+zmin / zmoy / zmax : 396 / 396.0 / 396
+
+Instance : pb_500rnd0100.dat ; alpha : 0.0
+zmin / zmoy / zmax : 306 / 308.1 / 309
+
+Instance : pb_500rnd0100.dat ; alpha : 0.1
+zmin / zmoy / zmax : 306 / 311.6 / 319
+
+Instance : pb_500rnd0100.dat ; alpha : 0.2
+zmin / zmoy / zmax : 306 / 311.3 / 323
+
+Instance : pb_500rnd0100.dat ; alpha : 0.3
+zmin / zmoy / zmax : 306 / 312.4 / 318
+
+Instance : pb_500rnd0100.dat ; alpha : 0.4
+zmin / zmoy / zmax : 309 / 312.6 / 319
+
+Instance : pb_500rnd0100.dat ; alpha : 0.5
+zmin / zmoy / zmax : 308 / 315.5 / 319
+
+Instance : pb_500rnd0100.dat ; alpha : 0.6
+zmin / zmoy / zmax : 315 / 318.0 / 320
+
+Instance : pb_500rnd0100.dat ; alpha : 0.7
+zmin / zmoy / zmax : 318 / 318.8 / 319
+
+Instance : pb_500rnd0100.dat ; alpha : 0.8
+zmin / zmoy / zmax : 319 / 319.3 / 322
+
+Instance : pb_500rnd0100.dat ; alpha : 0.9
+zmin / zmoy / zmax : 318 / 318.6 / 319
+
+Instance : pb_500rnd0100.dat ; alpha : 1.0
+zmin / zmoy / zmax : 306 / 306.0 / 306
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.0
+zmin / zmoy / zmax : 57 / 60.6 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.1
+zmin / zmoy / zmax : 57 / 59.6 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.2
+zmin / zmoy / zmax : 57 / 59.6 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.3
+zmin / zmoy / zmax : 59 / 61.4 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.4
+zmin / zmoy / zmax : 59 / 60.6 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.5
+zmin / zmoy / zmax : 59 / 61.4 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.6
+zmin / zmoy / zmax : 57 / 63.6 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.7
+zmin / zmoy / zmax : 59 / 64.6 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.8
+zmin / zmoy / zmax : 59 / 65.4 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 0.9
+zmin / zmoy / zmax : 59 / 63.8 / 67
+
+Instance : pb_1000rnd0100.dat ; alpha : 1.0
+zmin / zmoy / zmax : 49 / 49.0 / 49
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.0
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.1
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.2
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.3
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.4
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.5
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.6
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.7
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.8
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 0.9
+zmin / zmoy / zmax : 40 / 40.0 / 40
+
+Instance : pb_2000rnd0100.dat ; alpha : 1.0
+zmin / zmoy / zmax : 32 / 32.0 / 32
+
+Score normalise alpha = 0.0 : 0.9778249856171349
+
+Score normalise alpha = 0.1 : 0.9770553311344807
+
+Score normalise alpha = 0.2 : 0.9768674200790471
+
+Score normalise alpha = 0.3 : 0.983349475976729
+
+Score normalise alpha = 0.4 : 0.9811244206794104
+
+Score normalise alpha = 0.5 : 0.9853873773956984
+
+Score normalise alpha = 0.6 : 0.9936811316038238
+
+Score normalise alpha = 0.7 : 0.9972403317271823
+
+Score normalise alpha = 0.8 : 1.0
+
+Score normalise alpha = 0.9 : 0.9946685745097984
+
+Score normalise alpha = 1.0 : 0.8919009867282751
+
+Alpha choisi : 0.8
+
+2. Influence du nombre de travailleurs sur pb_2000rnd0100.dat avec alpha = 0.8
+
+Travailleurs : 1
+zmin / zmoy / zmax : 40 / 40.0 / 40
+Temps total distribue (s) : 10.406959583
+
+Travailleurs : 2
+zmin / zmoy / zmax : 40 / 40.0 / 40
+Temps total distribue (s) : 5.09460975
+
+Travailleurs : 3
+zmin / zmoy / zmax : 40 / 40.0 / 40
+Temps total distribue (s) : 4.087900041
+
+Travailleurs : 5
+zmin / zmoy / zmax : 40 / 40.0 / 40
+Temps total distribue (s) : 3.08052725

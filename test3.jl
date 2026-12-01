@@ -5,11 +5,12 @@ include(joinpath(@__DIR__, "setSPP.jl"))
 include(joinpath(@__DIR__, "aco.jl"))
 
 const BUDGET = 0.50
+const BUDGET_NS = round(Int, BUDGET * 1e9)
+const NB_ESSAIS = 20
+
 const ALPHA_GRASP = 0.80
 const P_ROULETTE_ACO = 0.75
 const LOT_ACO = 32
-const NB_GRAINES = 20
-const GRAINE_CAMPAGNE = 2026
 
 const METHODES = (:GRASP, :ACO)
 const INSTANCES = [
@@ -27,26 +28,28 @@ function trouver_instance(nom)
     error("Instance introuvable : $nom")
 end
 
-function lancer_grasp(C, conflits, rng)
-    debut_ns = time_ns()
-    budget_ns = round(Int, BUDGET * 1e9)
+function lancer_grasp(C, conflits)
+    debut = time_ns()
 
-    # Une première itération complète garantit un score à retourner.
-    x = construireSolutionGRASP(C, conflits, ALPHA_GRASP; rng = rng)
+    # Appel à la fonction d'origine : pas de graine imposée au GRASP.
+    x = construireSolutionGRASP(C, conflits, ALPHA_GRASP)
     x = rechercheLocaleVND(C, conflits, x)
     meilleur_score = dot(C, x)
 
-    # Redémarrer avec une nouvelle construction tant qu'il reste du temps.
-    while time_ns() - debut_ns < budget_ns
-        x = construireSolutionGRASP(C, conflits, ALPHA_GRASP; rng = rng)
+    while time_ns() - debut < BUDGET_NS
+        x = construireSolutionGRASP(C, conflits, ALPHA_GRASP)
         x = rechercheLocaleVND(C, conflits, x)
         meilleur_score = max(meilleur_score, dot(C, x))
     end
 
-    return meilleur_score
+    return (; score = meilleur_score, temps_s = (time_ns() - debut) / 1e9)
 end
 
-function lancer_aco(C, conflits, rng)
+function lancer_aco(C, conflits, graine)
+    # L'initialisation du générateur est hors chronomètre.
+    rng = MersenneTwister(graine)
+
+    debut = time_ns()
     r = acoSPP(C, conflits;
         fourmis = LOT_ACO,
         p_roulette = P_ROULETTE_ACO,
@@ -60,25 +63,30 @@ function lancer_aco(C, conflits, rng)
         perturber = true,
         ameliorer = rechercheLocaleVND,
     )
-    return r.z
+
+    return (; score = r.z, temps_s = (time_ns() - debut) / 1e9)
 end
 
-function mesurer(methode, C, conflits, graine)
-    lancer = methode == :GRASP ? lancer_grasp : lancer_aco
-    rng = MersenneTwister(graine)
+function tirer_graine_aco(rng, graines_utilisees)
+    while true
+        graine = rand(rng, 1:1_000_000_000)
+        if !(graine in graines_utilisees)
+            push!(graines_utilisees, graine)
+            return graine
+        end
+    end
+end
 
-    t0 = time_ns()
-    score = lancer(C, conflits, rng)
-    temps = (time_ns() - t0) / 1e9
-
-    return (; score, temps)
+function ecart_pct(score, reference)
+    return iszero(reference) ? 0.0 : 100 * (reference - score) / reference
 end
 
 function ecrire_csv(fichier, lignes)
     open(fichier, "w") do io
         println(io, join(keys(first(lignes)), ';'))
         for ligne in lignes
-            println(io, join(values(ligne), ';'))
+            champs = (ismissing(v) ? "" : string(v) for v in values(ligne))
+            println(io, join(champs, ';'))
         end
     end
 end
@@ -87,145 +95,144 @@ function main()
     noms = isempty(ARGS) ? INSTANCES : ARGS
     chemins = unique(trouver_instance.(noms))
 
-    rng_campagne = MersenneTwister(GRAINE_CAMPAGNE)
-    graines = randperm(rng_campagne, 1_000_000)[1:NB_GRAINES]
+    # Ce générateur sert uniquement à tirer les graines des essais ACO.
+    rng_graines_aco = RandomDevice()
+    graines_utilisees = Set{Int}()
 
     essais = NamedTuple[]
     resumes = NamedTuple[]
-    comparaisons = NamedTuple[]
 
     @printf("Budget nominal : %.2f s par méthode et par essai\n", BUDGET)
-    @printf("GRASP séquentiel + VND : alpha = %.2f\n", ALPHA_GRASP)
-    @printf("ACO + VND : p_roulette = %.2f | lot = %d\n",
+    @printf("GRASP séquentiel + VND : alpha = %.2f | pas de graine imposée\n",
+            ALPHA_GRASP)
+    @printf("ACO + VND : p_roulette = %.2f | lot = %d | graines tirées au hasard\n",
             P_ROULETTE_ACO, LOT_ACO)
-    println("Graines : ", graines)
+    println("Répétitions par méthode et par instance : ", NB_ESSAIS)
 
     for chemin in chemins
         nom = basename(chemin)
         C, A = loadSPP(chemin)
         conflits = trouverConflits(A)
 
-        # Échauffement hors résultats, avec la même configuration.
-        for methode in METHODES
-            mesurer(methode, C, conflits, 0)
-        end
-
-        lignes = NamedTuple[]
         println("\n=== $nom ===")
 
-        for (i, graine) in enumerate(graines)
-            # Alterner l'ordre de passage, sans exécution parallèle.
-            ordre = isodd(i) ? METHODES : reverse(METHODES)
+        # Échauffement hors résultats. La graine 0 n'est jamais mesurée.
+        lancer_grasp(C, conflits)
+        lancer_aco(C, conflits, 0)
+
+        lignes = NamedTuple[]
+
+        for repetition in 1:NB_ESSAIS
+            # Ordre alterné, pas tiré au hasard. Aucun calcul distribué.
+            ordre = isodd(repetition) ? METHODES : reverse(METHODES)
 
             for methode in ordre
-                r = mesurer(methode, C, conflits, graine)
+                if methode == :ACO
+                    graine = tirer_graine_aco(rng_graines_aco, graines_utilisees)
+                    mesure = lancer_aco(C, conflits, graine)
+                else
+                    graine = missing
+                    mesure = lancer_grasp(C, conflits)
+                end
+
                 push!(lignes, (
                     instance = nom,
-                    graine = graine,
+                    repetition = repetition,
                     methode = methode,
+                    graine_aco = graine,
                     budget_s = BUDGET,
-                    score = r.score,
-                    temps_reel_s = r.temps,
+                    score = mesure.score,
+                    temps_reel_s = mesure.temps_s,
                 ))
+
+                texte_graine = ismissing(graine) ? "-" : string(graine)
+                @printf(
+                    "essai %2d | %-5s | graine ACO %10s | score %s | %.4f s\n",
+                    repetition, string(methode), texte_graine,
+                    string(mesure.score), mesure.temps_s,
+                )
             end
         end
 
-        # Même référence pour les deux méthodes, calculée sur leurs essais.
         reference = maximum(e.score for e in lignes)
+
         for e in lignes
-            ecart = iszero(reference) ? 0.0 :
-                    100 * (reference - e.score) / reference
             push!(essais, merge(e, (
                 reference_observee = reference,
-                ecart_pct = ecart,
+                ecart_pct = ecart_pct(e.score, reference),
             )))
         end
 
-        groupes = Dict(
-            methode => filter(e -> e.methode == methode, lignes)
-            for methode in METHODES
-        )
+        println("\nRésumé de $nom — référence observée : $reference")
 
         for methode in METHODES
-            g = groupes[methode]
-            scores = [e.score for e in g]
-            score_moyen = mean(scores)
-            ecart_moyen = iszero(reference) ? 0.0 :
-                          100 * (reference - score_moyen) / reference
+            groupe = filter(e -> e.methode == methode, lignes)
+            scores = [e.score for e in groupe]
+            temps = [e.temps_reel_s for e in groupe]
 
-            r = (
+            resume = (
                 instance = nom,
                 methode = methode,
+                nb_essais = length(scores),
                 reference_observee = reference,
-                score_moyen = score_moyen,
+                score_moyen = mean(scores),
+                score_median = median(scores),
                 score_min = minimum(scores),
                 score_max = maximum(scores),
-                ecart_moyen_pct = ecart_moyen,
-                temps_moyen_s = mean(e.temps_reel_s for e in g),
-                temps_max_s = maximum(e.temps_reel_s for e in g),
+                ecart_type_score = std(scores),
                 nb_atteintes_reference = count(==(reference), scores),
+                ecart_moyen_pct = ecart_pct(mean(scores), reference),
+                temps_moyen_s = mean(temps),
+                temps_max_s = maximum(temps),
             )
-            push!(resumes, r)
+            push!(resumes, resume)
 
             @printf(
-                "%-5s | moyenne %.2f | min %s | max %s | écart %.3f %% | temps moy. %.4f s | temps max %.4f s | réf. %d/%d\n",
-                string(methode), r.score_moyen, string(r.score_min),
-                string(r.score_max), r.ecart_moyen_pct, r.temps_moyen_s,
-                r.temps_max_s, r.nb_atteintes_reference, NB_GRAINES,
+                "%-5s | moyenne %.2f | médiane %.2f | min %s | max %s | réf. %d/%d | écart %.3f %% | temps moyen %.4f s | max %.4f s\n",
+                string(methode), resume.score_moyen, resume.score_median,
+                string(resume.score_min), string(resume.score_max),
+                resume.nb_atteintes_reference, resume.nb_essais,
+                resume.ecart_moyen_pct, resume.temps_moyen_s, resume.temps_max_s,
             )
         end
-
-        # Comparer les scores deux à deux pour la même graine.
-        scores_grasp = Dict(e.graine => e.score for e in groupes[:GRASP])
-        scores_aco = Dict(e.graine => e.score for e in groupes[:ACO])
-        differences = [scores_aco[g] - scores_grasp[g] for g in graines]
-
-        bilan = (
-            instance = nom,
-            victoires_aco = count(d -> d > 0, differences),
-            egalites = count(iszero, differences),
-            victoires_grasp = count(d -> d < 0, differences),
-            difference_moyenne_aco_moins_grasp = mean(differences),
-        )
-        push!(comparaisons, bilan)
-
-        @printf("Face-à-face : ACO %d | égalités %d | GRASP %d\n",
-                bilan.victoires_aco, bilan.egalites, bilan.victoires_grasp)
     end
 
-    globales = [
+    bilan = [
         (
             methode = methode,
+            nb_instances = length(chemins),
             ecart_moyen_pct = mean(
                 r.ecart_moyen_pct for r in resumes if r.methode == methode
             ),
             temps_moyen_s = mean(
                 r.temps_moyen_s for r in resumes if r.methode == methode
             ),
+            nb_instances_avec_reference = count(
+                r -> r.methode == methode && r.nb_atteintes_reference > 0,
+                resumes,
+            ),
         )
         for methode in METHODES
     ]
-    sort!(globales; by = r -> r.ecart_moyen_pct)
+    sort!(bilan; by = r -> r.ecart_moyen_pct)
 
-    println("\n=== Bilan global : même poids pour chaque instance ===")
-    for r in globales
-        @printf("%-5s | écart moyen %.3f %% | temps moyen %.4f s\n",
-                string(r.methode), r.ecart_moyen_pct, r.temps_moyen_s)
+    println("\n=== Bilan global — même poids pour chaque instance ===")
+    for r in bilan
+        @printf(
+            "%-5s | écart moyen %.3f %% | temps moyen %.4f s | référence atteinte sur %d/%d instances\n",
+            string(r.methode), r.ecart_moyen_pct, r.temps_moyen_s,
+            r.nb_instances_avec_reference, r.nb_instances,
+        )
     end
 
-    @printf("Face-à-face global : ACO %d | égalités %d | GRASP %d\n",
-            sum(r.victoires_aco for r in comparaisons),
-            sum(r.egalites for r in comparaisons),
-            sum(r.victoires_grasp for r in comparaisons))
+    racine = joinpath(@__DIR__, "resultats_test3_0p5s")
+    mkpath(racine)
+    # Un nouveau dossier pour ne pas écraser les graines d'une campagne passée.
+    dossier = mktempdir(racine; prefix = "campagne_", cleanup = false)
 
-    suffixe = length(chemins) == 1 ?
-        "_" * splitext(basename(only(chemins)))[1] : ""
-    dossier = joinpath(@__DIR__, "resultats_test3_0p5s" * suffixe)
-    mkpath(dossier)
     ecrire_csv(joinpath(dossier, "essais.csv"), essais)
     ecrire_csv(joinpath(dossier, "resume_instances.csv"), resumes)
-    ecrire_csv(joinpath(dossier, "face_a_face.csv"), comparaisons)
-    ecrire_csv(joinpath(dossier, "bilan_global.csv"), globales)
+    ecrire_csv(joinpath(dossier, "bilan_global.csv"), bilan)
 
     println("\nRésultats : ", dossier)
 end

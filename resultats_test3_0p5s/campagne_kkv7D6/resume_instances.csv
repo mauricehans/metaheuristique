@@ -1,0 +1,3 @@
+instance;methode;nb_essais;reference_observee;score_moyen;score_median;score_min;score_max;ecart_type_score;nb_atteintes_reference;ecart_moyen_pct;temps_moyen_s;temps_max_s
+pb_500rnd0100.dat;GRASP;20;322;318.5;319.0;315;319;0.9459053029269173;0;1.0869565217391304;0.5007361699999999;0.5022605
+pb_500rnd0100.dat;ACO;20;322;313.65;316.0;306;322;6.002411795971771;2;2.593167701863361;0.500304595;0.500783

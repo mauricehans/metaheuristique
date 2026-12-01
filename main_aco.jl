@@ -4,7 +4,7 @@ include("setSPP.jl")
 include("aco.jl")
 
 f = isempty(ARGS) ? joinpath(@__DIR__, "Data", "didactic.dat") : ARGS[1]
-seed = length(ARGS) >= 2 ? parse(Int, ARGS[2]) : 42
+seed = length(ARGS) >= 2 ? parse(Int, ARGS[2]) : rand(RandomDevice(), 1:1_000_000_000)
 C, A = loadSPP(f)
 
 # Échauffement sur la petite instance, hors chronomètre
@@ -23,7 +23,7 @@ t0 = time_ns()
 x0 = construireSolutionInitiale(C, conflits)
 t_glouton = (time_ns() - t0) / 1e9
 
-# 3. Solveur complet : glouton initial + recherche locale + ACO
+# 3. Solveur complet : VND + recherche locale + ACO
 rng = MersenneTwister(seed)
 t0 = time_ns()
 r = acoSPP(C, conflits; rng=rng)
@@ -39,6 +39,6 @@ x = construireFourmi(C, conflits, ones(length(C)), 0.0, MersenneTwister(seed))
 
 println("Instance : ", f, " | graine : ", seed)
 println("Glouton seul : z = ", dot(C, x0), " | ", t_glouton, " s")
-println("Glouton initial + ACO : z = ", r.z, " | ", t_aco, " s")
+println("VND + ACO : z = ", r.z, " | ", t_aco, " s")
 println("Prétraitement des conflits : ", t_conflits, " s")
 println("Total conflits + solveur ACO : ", t_conflits + t_aco, " s")

@@ -1,64 +1,196 @@
 using Random, LinearAlgebra
 
 function construireFourmi(C, conflits, phi, p_roulette, rng)
-    x = falses(length(C))
-    dispo = trues(length(C))
-    while any(dispo)
-        js = findall(dispo)
-        poids = [phi[j] * C[j] / (1 + count(k -> dispo[k], conflits[j])) for j in js]
+    n = length(C)
+    x = falses(n)
+    dispo = trues(n)
+    nbConflitsActifs = length.(conflits)
+
+    candidates = Int[]
+    poidsCumules = Float64[]
+    aDesactiver = Int[]
+
+    while true
+        empty!(candidates)
+        empty!(poidsCumules)
+
+        meilleur = 0
+        meilleurPoids = -Inf
+        total = 0.0
+
+        for j in 1:n
+            dispo[j] || continue
+
+            poids = phi[j] * (C[j] / (1 + nbConflitsActifs[j]))
+            total += poids
+            push!(candidates, j)
+            push!(poidsCumules, total)
+
+            if poids > meilleurPoids
+                meilleur = j
+                meilleurPoids = poids
+            end
+        end
+
+        isempty(candidates) && break
+
         if rand(rng) < p_roulette
-            cumul = cumsum(poids)
-            if cumul[end] > 0
-                i = searchsortedlast(cumul, rand(rng) * cumul[end]) + 1
-                j = js[min(i, length(js))]
+            if total > 0
+                tirage = rand(rng) * total
+                i = searchsortedlast(poidsCumules, tirage) + 1
+                j = candidates[min(i, length(candidates))]
             else
-                j = rand(rng, js)
+                j = rand(rng, candidates)
             end
         else
-            j = js[argmax(poids)]
+            j = meilleur
         end
+
         x[j] = true
+
+        empty!(aDesactiver)
+        push!(aDesactiver, j)
         dispo[j] = false
-        dispo[conflits[j]] .= false
+
+        for k in conflits[j]
+            if dispo[k]
+                dispo[k] = false
+                push!(aDesactiver, k)
+            end
+        end
+
+        for k in aDesactiver
+            for voisin in conflits[k]
+                if dispo[voisin]
+                    nbConflitsActifs[voisin] -= 1
+                end
+            end
+        end
     end
+
     return x
 end
 
-function acoSPP(C, conflits; iterations=20, fourmis=15, retention=0.8,
-                patience=8, perturber=true, rng=MersenneTwister(42))
-    @assert iterations > 0 && fourmis > 0 && 0 < retention < 1 && patience > 0
-    @assert all(>=(0), C) "Cette version suppose des profits non negatifs."
+function acoSPP(C, conflits;
+                iterations::Int=20,
+                fourmis::Int=32,
+                retention::Float64=0.90,
+                depot::Float64=0.10,
+                phi_min::Float64=0.05,
+                phi_max::Float64=2.0,
+                patience::Int=8,
+                perturber::Bool=true,
+                p_roulette::Union{Nothing,Real}=0.75,
+                rng=MersenneTwister(42),
+                ameliorer=rechercheLocaleVND,
+                suivi = nothing,
+                budgetSecondes::Union{Nothing,Real}=nothing)
+
+    debut_suivi_ns = time_ns()
+    @assert iterations > 0 && fourmis > 0 && patience > 0
+    @assert 0 < retention < 1
+    @assert isfinite(depot) && depot > 0
+    @assert 0 < phi_min <= 1 <= phi_max && isfinite(phi_max)
+    @assert all(c -> c >= 0, C) "Cette version suppose des profits non négatifs."
+
+    if p_roulette !== nothing
+        @assert 0 <= p_roulette <= 1
+    end
+
+    if budgetSecondes !== nothing
+        @assert isfinite(budgetSecondes) && budgetSecondes > 0
+    end
+
+    debut = time_ns()
+    ecoule() = (time_ns() - debut) / 1e9
+
     phi = ones(length(C))
-    xbest = rechercheLocale11(C, conflits, construireSolutionInitiale(C, conflits))
+
+    # Solution de départ, sans VND.
+    xbest = construireSolutionInitiale(C, conflits)
     zbest = dot(C, xbest)
-    historique = Int[]
+
+    historique = [zbest]
     stagnation = 0
-    for t in 1:iterations
-        progression = (t-1)/max(1, iterations-1)
-        ziter = -Inf
-        xiter = falses(length(C))
+    nbFourmis = 0
+    t = 0
+
+    # À budget fixé, le temps remplace la limite d'itérations.
+    while budgetSecondes === nothing ? t < iterations : ecoule() < budgetSecondes
+        t += 1
+        meilleurLot = nothing
+        zLot = zbest
+        zAvantLot = zbest
+
         for a in 1:fourmis
-            exploitation = progression >= 0.75 && a == 1
-            x = construireFourmi(C, conflits, phi, exploitation ? 0.0 : 1-progression, rng)
-            x = rechercheLocale11(C, conflits, x)
+            temps = ecoule()
+            if budgetSecondes !== nothing && temps >= budgetSecondes
+                break
+            end
+
+            # Sans p_roulette fixé, on conserve le calendrier d'origine.
+            if p_roulette === nothing
+                progression = if budgetSecondes === nothing
+                    (t - 1) / max(1, iterations - 1)
+                else
+                    clamp(temps / budgetSecondes, 0.0, 1.0)
+                end
+
+                exploitation = progression >= 0.75 && a == 1
+                p = exploitation ? 0.0 : 1.0 - progression
+            else
+                p = p_roulette
+            end
+
+            # Construction brute : aucun VND dans la boucle des fourmis.
+            x = construireFourmi(C, conflits, phi, p, rng)
             z = dot(C, x)
-            if z > ziter
-                xiter, ziter = x, z
+            nbFourmis += 1
+
+            if meilleurLot === nothing || z > zLot
+                meilleurLot, zLot = x, z
+            end
+
+            # Mise à jour immédiate, avant la construction suivante.
+            for j in eachindex(phi)
+                if x[j]
+                    phi[j] = min(phi_max, phi[j] + depot)
+                else
+                    phi[j] = max(phi_min, retention * phi[j])
+                end
             end
         end
-        phi .*= retention
-        phi[xiter] .+= 1-retention
-        if ziter > zbest
-            xbest, zbest = xiter, ziter
-            stagnation = 0
-        else
-            stagnation += 1
+
+        # Aucune fourmi n'a construit de solution dans ce lot.
+        meilleurLot === nothing && break
+
+        # On conserve la meilleure solution brute, même en cas de lot partiel.
+        if zLot > zbest
+            xbest, zbest = meilleurLot, zLot
         end
+
+        # Au plus un VND par lot, sur la meilleure construction brute.
+        # Si le budget est déjà épuisé, on garde le résultat brut.
+        if budgetSecondes === nothing || ecoule() < budgetSecondes
+            xAmeliore = ameliorer(C, conflits, copy(meilleurLot))
+            zAmeliore = dot(C, xAmeliore)
+
+            if zAmeliore > zbest
+                xbest, zbest = xAmeliore, zAmeliore
+            end
+        end
+
+        # Pas de second dépôt après le VND.
+        stagnation = zbest > zAvantLot ? 0 : stagnation + 1
+
         if perturber && stagnation >= patience
             phi .= 0.5 .* phi .+ 0.5
             stagnation = 0
         end
+
         push!(historique, zbest)
     end
-    return (; x=xbest, z=zbest, historique)
+
+    return (; x=xbest, z=zbest, historique, nbFourmis,
+            tempsSecondes=ecoule())
 end

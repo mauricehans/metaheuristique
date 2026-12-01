@@ -1,9 +1,9 @@
 const INSTANCES_EXPERIENCE = [
-	"pb_500rnd0100.dat",
-	"pb_1000rnd0100.dat",
-	"pb_1000rnd0800.dat",
-	"pb_2000rnd0100.dat",
-	"pb_2000rnd0800.dat"
+	"pb_500rnd0100.dat",#323
+	"pb_1000rnd0100.dat",#67*
+	"pb_1000rnd0800.dat",#175
+	"pb_2000rnd0100.dat",#40*
+	"pb_2000rnd0800.dat"#135
 ]
 
 # Tailles variees, avec le meme niveau de densite (0100).

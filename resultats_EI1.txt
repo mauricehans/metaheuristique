@@ -1,523 +1,531 @@
 Benchmark EI1 : construction gloutonne + recherche locale 1-1
 Temps en secondes ; chargement exclu ; apres chauffe JIT.
-Nombre d'instances : 65
+Nombre d'instances : 66
 
 ============================================================
 Instance : didactic.dat
-Temps de construction (conflits + glouton) (s) : 5.834e-6
-Temps d'amelioration 1-1 (s) : 1.542e-6
-Temps total (s) : 7.376e-6
+Temps de construction (conflits + glouton) (s) : 4.1e-6
+Temps d'amelioration 1-1 (s) : 7.0e-7
+Temps total (s) : 4.8e-6
 Valeur initiale : 30
 Valeur apres amelioration : 30
 
 ============================================================
+Instance : didacticLinz.dat
+Temps de construction (conflits + glouton) (s) : 3.3e-6
+Temps d'amelioration 1-1 (s) : 6.0e-7
+Temps total (s) : 3.9e-6
+Valeur initiale : 8
+Valeur apres amelioration : 8
+
+============================================================
 Instance : pb_1000rnd0100.dat
-Temps de construction (conflits + glouton) (s) : 0.013361959
-Temps d'amelioration 1-1 (s) : 0.000332166
-Temps total (s) : 0.013694125
+Temps de construction (conflits + glouton) (s) : 0.0266938
+Temps d'amelioration 1-1 (s) : 0.0002609
+Temps total (s) : 0.0269547
 Valeur initiale : 49
 Valeur apres amelioration : 49
 
 ============================================================
 Instance : pb_1000rnd0200.dat
-Temps de construction (conflits + glouton) (s) : 0.013230583
-Temps d'amelioration 1-1 (s) : 0.000258083
-Temps total (s) : 0.013488666
+Temps de construction (conflits + glouton) (s) : 0.0194529
+Temps d'amelioration 1-1 (s) : 0.0003136
+Temps total (s) : 0.0197665
 Valeur initiale : 3
 Valeur apres amelioration : 3
 
 ============================================================
 Instance : pb_1000rnd0300.dat
-Temps de construction (conflits + glouton) (s) : 0.006679208
-Temps d'amelioration 1-1 (s) : 9.3625e-5
-Temps total (s) : 0.006772833
+Temps de construction (conflits + glouton) (s) : 0.008717
+Temps d'amelioration 1-1 (s) : 9.04e-5
+Temps total (s) : 0.0088074
 Valeur initiale : 544
 Valeur apres amelioration : 544
 
 ============================================================
 Instance : pb_1000rnd0400.dat
-Temps de construction (conflits + glouton) (s) : 0.006886667
-Temps d'amelioration 1-1 (s) : 9.5792e-5
-Temps total (s) : 0.006982459
+Temps de construction (conflits + glouton) (s) : 0.0086258
+Temps d'amelioration 1-1 (s) : 0.000146
+Temps total (s) : 0.0087718
 Valeur initiale : 43
 Valeur apres amelioration : 43
 
 ============================================================
 Instance : pb_1000rnd0500.dat
-Temps de construction (conflits + glouton) (s) : 0.005327959
-Temps d'amelioration 1-1 (s) : 0.000240083
-Temps total (s) : 0.0055680420000000005
+Temps de construction (conflits + glouton) (s) : 0.0048418
+Temps d'amelioration 1-1 (s) : 0.0001716
+Temps total (s) : 0.0050134
 Valeur initiale : 182
 Valeur apres amelioration : 182
 
 ============================================================
 Instance : pb_1000rnd0600.dat
-Temps de construction (conflits + glouton) (s) : 0.004459375
-Temps d'amelioration 1-1 (s) : 0.000358458
-Temps total (s) : 0.004817833
+Temps de construction (conflits + glouton) (s) : 0.0049946
+Temps d'amelioration 1-1 (s) : 0.0003033
+Temps total (s) : 0.0052979
 Valeur initiale : 12
 Valeur apres amelioration : 12
 
 ============================================================
 Instance : pb_1000rnd0700.dat
-Temps de construction (conflits + glouton) (s) : 0.007975333
-Temps d'amelioration 1-1 (s) : 0.00027975
-Temps total (s) : 0.008255083
+Temps de construction (conflits + glouton) (s) : 0.0073906
+Temps d'amelioration 1-1 (s) : 0.0002851
+Temps total (s) : 0.0076757
 Valeur initiale : 2169
 Valeur apres amelioration : 2179
 
 ============================================================
 Instance : pb_1000rnd0800.dat
-Temps de construction (conflits + glouton) (s) : 0.008764167
-Temps d'amelioration 1-1 (s) : 6.45e-5
-Temps total (s) : 0.008828667
+Temps de construction (conflits + glouton) (s) : 0.008184
+Temps d'amelioration 1-1 (s) : 8.3e-5
+Temps total (s) : 0.008267
 Valeur initiale : 163
 Valeur apres amelioration : 163
 
 ============================================================
 Instance : pb_100rnd0100.dat
-Temps de construction (conflits + glouton) (s) : 7.8375e-5
-Temps d'amelioration 1-1 (s) : 2.5e-6
-Temps total (s) : 8.0875e-5
+Temps de construction (conflits + glouton) (s) : 9.73e-5
+Temps d'amelioration 1-1 (s) : 2.9e-6
+Temps total (s) : 0.0001002
 Valeur initiale : 368
 Valeur apres amelioration : 368
 
 ============================================================
 Instance : pb_100rnd0200.dat
-Temps de construction (conflits + glouton) (s) : 8.0375e-5
-Temps d'amelioration 1-1 (s) : 1.958e-6
-Temps total (s) : 8.2333e-5
+Temps de construction (conflits + glouton) (s) : 9.6e-5
+Temps d'amelioration 1-1 (s) : 2.1e-6
+Temps total (s) : 9.81e-5
 Valeur initiale : 34
 Valeur apres amelioration : 34
 
 ============================================================
 Instance : pb_100rnd0300.dat
-Temps de construction (conflits + glouton) (s) : 9.4917e-5
-Temps d'amelioration 1-1 (s) : 3.333e-6
-Temps total (s) : 9.825e-5
+Temps de construction (conflits + glouton) (s) : 0.0001117
+Temps d'amelioration 1-1 (s) : 3.4e-6
+Temps total (s) : 0.0001151
 Valeur initiale : 183
 Valeur apres amelioration : 183
 
 ============================================================
 Instance : pb_100rnd0400.dat
-Temps de construction (conflits + glouton) (s) : 9.4708e-5
-Temps d'amelioration 1-1 (s) : 3.167e-6
-Temps total (s) : 9.787500000000001e-5
+Temps de construction (conflits + glouton) (s) : 0.000135
+Temps d'amelioration 1-1 (s) : 3.5e-6
+Temps total (s) : 0.0001385
 Valeur initiale : 14
 Valeur apres amelioration : 14
 
 ============================================================
 Instance : pb_100rnd0500.dat
-Temps de construction (conflits + glouton) (s) : 3.3292e-5
-Temps d'amelioration 1-1 (s) : 1.208e-6
-Temps total (s) : 3.45e-5
+Temps de construction (conflits + glouton) (s) : 4.24e-5
+Temps d'amelioration 1-1 (s) : 1.4e-6
+Temps total (s) : 4.38e-5
 Valeur initiale : 638
 Valeur apres amelioration : 638
 
 ============================================================
 Instance : pb_100rnd0600.dat
-Temps de construction (conflits + glouton) (s) : 3.625e-5
-Temps d'amelioration 1-1 (s) : 9.58e-7
-Temps total (s) : 3.7208e-5
+Temps de construction (conflits + glouton) (s) : 4.57e-5
+Temps d'amelioration 1-1 (s) : 3.2e-6
+Temps total (s) : 4.8899999999999996e-5
 Valeur initiale : 64
 Valeur apres amelioration : 64
 
 ============================================================
 Instance : pb_100rnd0700.dat
-Temps de construction (conflits + glouton) (s) : 4.5459e-5
-Temps d'amelioration 1-1 (s) : 4.25e-6
-Temps total (s) : 4.9709e-5
+Temps de construction (conflits + glouton) (s) : 5.3e-5
+Temps d'amelioration 1-1 (s) : 3.5e-6
+Temps total (s) : 5.65e-5
 Valeur initiale : 493
 Valeur apres amelioration : 496
 
 ============================================================
 Instance : pb_100rnd0800.dat
-Temps de construction (conflits + glouton) (s) : 5.2667e-5
-Temps d'amelioration 1-1 (s) : 2.5e-6
-Temps total (s) : 5.5167e-5
+Temps de construction (conflits + glouton) (s) : 5.18e-5
+Temps d'amelioration 1-1 (s) : 2.4e-6
+Temps total (s) : 5.4199999999999996e-5
 Valeur initiale : 37
 Valeur apres amelioration : 37
 
 ============================================================
 Instance : pb_100rnd0900.dat
-Temps de construction (conflits + glouton) (s) : 6.2542e-5
-Temps d'amelioration 1-1 (s) : 2.709e-6
-Temps total (s) : 6.5251e-5
+Temps de construction (conflits + glouton) (s) : 6.69e-5
+Temps d'amelioration 1-1 (s) : 2.8e-6
+Temps total (s) : 6.97e-5
 Valeur initiale : 436
 Valeur apres amelioration : 436
 
 ============================================================
 Instance : pb_100rnd1000.dat
-Temps de construction (conflits + glouton) (s) : 6.4667e-5
-Temps d'amelioration 1-1 (s) : 2.333e-6
-Temps total (s) : 6.7e-5
+Temps de construction (conflits + glouton) (s) : 7.09e-5
+Temps d'amelioration 1-1 (s) : 2.3e-6
+Temps total (s) : 7.32e-5
 Valeur initiale : 39
 Valeur apres amelioration : 39
 
 ============================================================
 Instance : pb_100rnd1100.dat
-Temps de construction (conflits + glouton) (s) : 7.85e-5
-Temps d'amelioration 1-1 (s) : 3.208e-6
-Temps total (s) : 8.1708e-5
+Temps de construction (conflits + glouton) (s) : 7.94e-5
+Temps d'amelioration 1-1 (s) : 3.2e-6
+Temps total (s) : 8.26e-5
 Valeur initiale : 289
 Valeur apres amelioration : 289
 
 ============================================================
 Instance : pb_100rnd1200.dat
-Temps de construction (conflits + glouton) (s) : 7.5375e-5
-Temps d'amelioration 1-1 (s) : 2.917e-6
-Temps total (s) : 7.8292e-5
+Temps de construction (conflits + glouton) (s) : 0.0001006
+Temps d'amelioration 1-1 (s) : 3.4e-6
+Temps total (s) : 0.00010400000000000001
 Valeur initiale : 20
 Valeur apres amelioration : 20
 
 ============================================================
 Instance : pb_2000rnd0100.dat
-Temps de construction (conflits + glouton) (s) : 0.078960584
-Temps d'amelioration 1-1 (s) : 0.003699291
-Temps total (s) : 0.082659875
+Temps de construction (conflits + glouton) (s) : 0.1187057
+Temps d'amelioration 1-1 (s) : 0.0037439
+Temps total (s) : 0.12244959999999999
 Valeur initiale : 32
 Valeur apres amelioration : 32
 
 ============================================================
 Instance : pb_2000rnd0200.dat
-Temps de construction (conflits + glouton) (s) : 0.081954166
-Temps d'amelioration 1-1 (s) : 0.004587334
-Temps total (s) : 0.0865415
+Temps de construction (conflits + glouton) (s) : 0.1145092
+Temps d'amelioration 1-1 (s) : 0.003536
+Temps total (s) : 0.1180452
 Valeur initiale : 2
 Valeur apres amelioration : 2
 
 ============================================================
 Instance : pb_2000rnd0300.dat
-Temps de construction (conflits + glouton) (s) : 0.026688708
-Temps d'amelioration 1-1 (s) : 0.000626834
-Temps total (s) : 0.027315541999999998
+Temps de construction (conflits + glouton) (s) : 0.0442909
+Temps d'amelioration 1-1 (s) : 0.0005809
+Temps total (s) : 0.0448718
 Valeur initiale : 370
 Valeur apres amelioration : 373
 
 ============================================================
 Instance : pb_2000rnd0400.dat
-Temps de construction (conflits + glouton) (s) : 0.026747333
-Temps d'amelioration 1-1 (s) : 0.000470292
-Temps total (s) : 0.027217625000000002
+Temps de construction (conflits + glouton) (s) : 0.047569
+Temps d'amelioration 1-1 (s) : 0.0007971
+Temps total (s) : 0.0483661
 Valeur initiale : 27
 Valeur apres amelioration : 27
 
 ============================================================
 Instance : pb_2000rnd0500.dat
-Temps de construction (conflits + glouton) (s) : 0.022498875
-Temps d'amelioration 1-1 (s) : 0.00120675
-Temps total (s) : 0.023705625
+Temps de construction (conflits + glouton) (s) : 0.0459109
+Temps d'amelioration 1-1 (s) : 0.0018508
+Temps total (s) : 0.0477617
 Valeur initiale : 131
 Valeur apres amelioration : 131
 
 ============================================================
 Instance : pb_2000rnd0600.dat
-Temps de construction (conflits + glouton) (s) : 0.022682
-Temps d'amelioration 1-1 (s) : 0.000714875
-Temps total (s) : 0.023396875
+Temps de construction (conflits + glouton) (s) : 0.0602778
+Temps d'amelioration 1-1 (s) : 0.0007351
+Temps total (s) : 0.0610129
 Valeur initiale : 8
 Valeur apres amelioration : 8
 
 ============================================================
 Instance : pb_2000rnd0700.dat
-Temps de construction (conflits + glouton) (s) : 0.024547833
-Temps d'amelioration 1-1 (s) : 0.0010115
-Temps total (s) : 0.025559333
+Temps de construction (conflits + glouton) (s) : 0.0315881
+Temps d'amelioration 1-1 (s) : 0.0013042
+Temps total (s) : 0.0328923
 Valeur initiale : 1600
 Valeur apres amelioration : 1621
 
 ============================================================
 Instance : pb_2000rnd0800.dat
-Temps de construction (conflits + glouton) (s) : 0.027463917
-Temps d'amelioration 1-1 (s) : 0.00031925
-Temps total (s) : 0.027783167
+Temps de construction (conflits + glouton) (s) : 0.0313819
+Temps d'amelioration 1-1 (s) : 0.0004125
+Temps total (s) : 0.0317944
 Valeur initiale : 119
 Valeur apres amelioration : 119
 
 ============================================================
 Instance : pb_200rnd0100.dat
-Temps de construction (conflits + glouton) (s) : 0.000334292
-Temps d'amelioration 1-1 (s) : 2.2208e-5
-Temps total (s) : 0.0003565
+Temps de construction (conflits + glouton) (s) : 0.0005563
+Temps d'amelioration 1-1 (s) : 2.31e-5
+Temps total (s) : 0.0005794
 Valeur initiale : 354
 Valeur apres amelioration : 385
 
 ============================================================
 Instance : pb_200rnd0200.dat
-Temps de construction (conflits + glouton) (s) : 0.000320125
-Temps d'amelioration 1-1 (s) : 5.5e-6
-Temps total (s) : 0.000325625
+Temps de construction (conflits + glouton) (s) : 0.0004066
+Temps d'amelioration 1-1 (s) : 6.9e-6
+Temps total (s) : 0.0004135
 Valeur initiale : 30
 Valeur apres amelioration : 30
 
 ============================================================
 Instance : pb_200rnd0300.dat
-Temps de construction (conflits + glouton) (s) : 0.000261458
-Temps d'amelioration 1-1 (s) : 6.167e-6
-Temps total (s) : 0.000267625
+Temps de construction (conflits + glouton) (s) : 0.0003454
+Temps d'amelioration 1-1 (s) : 6.7e-6
+Temps total (s) : 0.0003521
 Valeur initiale : 694
 Valeur apres amelioration : 694
 
 ============================================================
 Instance : pb_200rnd0400.dat
-Temps de construction (conflits + glouton) (s) : 0.000281084
-Temps d'amelioration 1-1 (s) : 4.916e-6
-Temps total (s) : 0.000286
+Temps de construction (conflits + glouton) (s) : 0.000357
+Temps d'amelioration 1-1 (s) : 5.7e-6
+Temps total (s) : 0.0003627
 Valeur initiale : 61
 Valeur apres amelioration : 61
 
 ============================================================
 Instance : pb_200rnd0500.dat
-Temps de construction (conflits + glouton) (s) : 0.000350083
-Temps d'amelioration 1-1 (s) : 1.025e-5
-Temps total (s) : 0.000360333
+Temps de construction (conflits + glouton) (s) : 0.0004215
+Temps d'amelioration 1-1 (s) : 1.02e-5
+Temps total (s) : 0.0004317
 Valeur initiale : 164
 Valeur apres amelioration : 164
 
 ============================================================
 Instance : pb_200rnd0600.dat
-Temps de construction (conflits + glouton) (s) : 0.00037
-Temps d'amelioration 1-1 (s) : 1.2458e-5
-Temps total (s) : 0.000382458
+Temps de construction (conflits + glouton) (s) : 0.0005297
+Temps d'amelioration 1-1 (s) : 1.1e-5
+Temps total (s) : 0.0005407000000000001
 Valeur initiale : 11
 Valeur apres amelioration : 11
 
 ============================================================
 Instance : pb_200rnd0700.dat
-Temps de construction (conflits + glouton) (s) : 0.000154792
-Temps d'amelioration 1-1 (s) : 7.167e-6
-Temps total (s) : 0.000161959
+Temps de construction (conflits + glouton) (s) : 0.0001731
+Temps d'amelioration 1-1 (s) : 1.04e-5
+Temps total (s) : 0.00018350000000000002
 Valeur initiale : 979
 Valeur apres amelioration : 988
 
 ============================================================
 Instance : pb_200rnd0800.dat
-Temps de construction (conflits + glouton) (s) : 0.000165875
-Temps d'amelioration 1-1 (s) : 4.958e-6
-Temps total (s) : 0.000170833
+Temps de construction (conflits + glouton) (s) : 0.0002438
+Temps d'amelioration 1-1 (s) : 7.0e-6
+Temps total (s) : 0.00025079999999999997
 Valeur initiale : 80
 Valeur apres amelioration : 80
 
 ============================================================
 Instance : pb_200rnd0900.dat
-Temps de construction (conflits + glouton) (s) : 0.000113667
-Temps d'amelioration 1-1 (s) : 4.292e-6
-Temps total (s) : 0.000117959
+Temps de construction (conflits + glouton) (s) : 0.0001328
+Temps d'amelioration 1-1 (s) : 4.8e-6
+Temps total (s) : 0.0001376
 Valeur initiale : 1283
 Valeur apres amelioration : 1292
 
 ============================================================
 Instance : pb_200rnd1000.dat
-Temps de construction (conflits + glouton) (s) : 0.000118875
-Temps d'amelioration 1-1 (s) : 2.5e-6
-Temps total (s) : 0.00012137500000000001
+Temps de construction (conflits + glouton) (s) : 0.0001903
+Temps d'amelioration 1-1 (s) : 3.4e-6
+Temps total (s) : 0.0001937
 Valeur initiale : 118
 Valeur apres amelioration : 118
 
 ============================================================
 Instance : pb_200rnd1100.dat
-Temps de construction (conflits + glouton) (s) : 0.000191542
-Temps d'amelioration 1-1 (s) : 1.4167e-5
-Temps total (s) : 0.000205709
+Temps de construction (conflits + glouton) (s) : 0.0001792
+Temps d'amelioration 1-1 (s) : 1.43e-5
+Temps total (s) : 0.0001935
 Valeur initiale : 528
 Valeur apres amelioration : 530
 
 ============================================================
 Instance : pb_200rnd1200.dat
-Temps de construction (conflits + glouton) (s) : 0.000232334
-Temps d'amelioration 1-1 (s) : 7.291e-6
-Temps total (s) : 0.000239625
+Temps de construction (conflits + glouton) (s) : 0.0002039
+Temps d'amelioration 1-1 (s) : 7.4e-6
+Temps total (s) : 0.00021129999999999999
 Valeur initiale : 43
 Valeur apres amelioration : 43
 
 ============================================================
 Instance : pb_200rnd1300.dat
-Temps de construction (conflits + glouton) (s) : 0.000231709
-Temps d'amelioration 1-1 (s) : 1.0375e-5
-Temps total (s) : 0.000242084
+Temps de construction (conflits + glouton) (s) : 0.0002633
+Temps d'amelioration 1-1 (s) : 1.36e-5
+Temps total (s) : 0.0002769
 Valeur initiale : 528
 Valeur apres amelioration : 531
 
 ============================================================
 Instance : pb_200rnd1400.dat
-Temps de construction (conflits + glouton) (s) : 0.000248375
-Temps d'amelioration 1-1 (s) : 5.791e-6
-Temps total (s) : 0.000254166
+Temps de construction (conflits + glouton) (s) : 0.000334
+Temps d'amelioration 1-1 (s) : 7.0e-6
+Temps total (s) : 0.000341
 Valeur initiale : 43
 Valeur apres amelioration : 43
 
 ============================================================
 Instance : pb_200rnd1500.dat
-Temps de construction (conflits + glouton) (s) : 0.000198375
-Temps d'amelioration 1-1 (s) : 5.5e-6
-Temps total (s) : 0.000203875
+Temps de construction (conflits + glouton) (s) : 0.0002473
+Temps d'amelioration 1-1 (s) : 8.1e-6
+Temps total (s) : 0.0002554
 Valeur initiale : 905
 Valeur apres amelioration : 908
 
 ============================================================
 Instance : pb_200rnd1600.dat
-Temps de construction (conflits + glouton) (s) : 0.000208959
-Temps d'amelioration 1-1 (s) : 4.375e-6
-Temps total (s) : 0.000213334
+Temps de construction (conflits + glouton) (s) : 0.0002514
+Temps d'amelioration 1-1 (s) : 5.0e-6
+Temps total (s) : 0.0002564
 Valeur initiale : 73
 Valeur apres amelioration : 73
 
 ============================================================
 Instance : pb_200rnd1700.dat
-Temps de construction (conflits + glouton) (s) : 0.000247458
-Temps d'amelioration 1-1 (s) : 1.1083e-5
-Temps total (s) : 0.000258541
+Temps de construction (conflits + glouton) (s) : 0.0002977
+Temps d'amelioration 1-1 (s) : 1.13e-5
+Temps total (s) : 0.00030900000000000003
 Valeur initiale : 224
 Valeur apres amelioration : 224
 
 ============================================================
 Instance : pb_200rnd1800.dat
-Temps de construction (conflits + glouton) (s) : 0.00027075
-Temps d'amelioration 1-1 (s) : 9.333e-6
-Temps total (s) : 0.000280083
+Temps de construction (conflits + glouton) (s) : 0.0005162
+Temps d'amelioration 1-1 (s) : 1.31e-5
+Temps total (s) : 0.0005293
 Valeur initiale : 16
 Valeur apres amelioration : 16
 
 ============================================================
 Instance : pb_500rnd0100.dat
-Temps de construction (conflits + glouton) (s) : 0.001873583
-Temps d'amelioration 1-1 (s) : 3.95e-5
-Temps total (s) : 0.001913083
+Temps de construction (conflits + glouton) (s) : 0.0025256
+Temps d'amelioration 1-1 (s) : 3.51e-5
+Temps total (s) : 0.0025607
 Valeur initiale : 306
 Valeur apres amelioration : 306
 
 ============================================================
 Instance : pb_500rnd0200.dat
-Temps de construction (conflits + glouton) (s) : 0.001868375
-Temps d'amelioration 1-1 (s) : 2.8416e-5
-Temps total (s) : 0.001896791
+Temps de construction (conflits + glouton) (s) : 0.002681
+Temps d'amelioration 1-1 (s) : 3.23e-5
+Temps total (s) : 0.0027132999999999997
 Valeur initiale : 23
 Valeur apres amelioration : 23
 
 ============================================================
 Instance : pb_500rnd0300.dat
-Temps de construction (conflits + glouton) (s) : 0.001728709
-Temps d'amelioration 1-1 (s) : 2.2541e-5
-Temps total (s) : 0.00175125
+Temps de construction (conflits + glouton) (s) : 0.0027691
+Temps d'amelioration 1-1 (s) : 2.55e-5
+Temps total (s) : 0.0027946
 Valeur initiale : 743
 Valeur apres amelioration : 743
 
 ============================================================
 Instance : pb_500rnd0400.dat
-Temps de construction (conflits + glouton) (s) : 0.001957833
-Temps d'amelioration 1-1 (s) : 2.4917e-5
-Temps total (s) : 0.00198275
+Temps de construction (conflits + glouton) (s) : 0.0021854
+Temps d'amelioration 1-1 (s) : 2.7e-5
+Temps total (s) : 0.0022124000000000002
 Valeur initiale : 58
 Valeur apres amelioration : 58
 
 ============================================================
 Instance : pb_500rnd0500.dat
-Temps de construction (conflits + glouton) (s) : 0.002194958
-Temps d'amelioration 1-1 (s) : 9.9625e-5
-Temps total (s) : 0.0022945829999999998
+Temps de construction (conflits + glouton) (s) : 0.0028144
+Temps d'amelioration 1-1 (s) : 8.39e-5
+Temps total (s) : 0.0028983
 Valeur initiale : 107
 Valeur apres amelioration : 107
 
 ============================================================
 Instance : pb_500rnd0600.dat
-Temps de construction (conflits + glouton) (s) : 0.002209459
-Temps d'amelioration 1-1 (s) : 7.9083e-5
-Temps total (s) : 0.002288542
+Temps de construction (conflits + glouton) (s) : 0.0028577
+Temps d'amelioration 1-1 (s) : 6.64e-5
+Temps total (s) : 0.0029241
 Valeur initiale : 7
 Valeur apres amelioration : 7
 
 ============================================================
 Instance : pb_500rnd0700.dat
-Temps de construction (conflits + glouton) (s) : 0.001319375
-Temps d'amelioration 1-1 (s) : 7.5292e-5
-Temps total (s) : 0.001394667
+Temps de construction (conflits + glouton) (s) : 0.0018913
+Temps d'amelioration 1-1 (s) : 8.09e-5
+Temps total (s) : 0.0019722
 Valeur initiale : 1109
 Valeur apres amelioration : 1120
 
 ============================================================
 Instance : pb_500rnd0800.dat
-Temps de construction (conflits + glouton) (s) : 0.001486
-Temps d'amelioration 1-1 (s) : 2.2e-5
-Temps total (s) : 0.001508
+Temps de construction (conflits + glouton) (s) : 0.0016135
+Temps d'amelioration 1-1 (s) : 2.5e-5
+Temps total (s) : 0.0016385
 Valeur initiale : 83
 Valeur apres amelioration : 83
 
 ============================================================
 Instance : pb_500rnd0900.dat
-Temps de construction (conflits + glouton) (s) : 0.001013167
-Temps d'amelioration 1-1 (s) : 3.7083e-5
-Temps total (s) : 0.00105025
+Temps de construction (conflits + glouton) (s) : 0.0012962
+Temps d'amelioration 1-1 (s) : 8.3e-5
+Temps total (s) : 0.0013792
 Valeur initiale : 2165
 Valeur apres amelioration : 2178
 
 ============================================================
 Instance : pb_500rnd1000.dat
-Temps de construction (conflits + glouton) (s) : 0.001182333
-Temps d'amelioration 1-1 (s) : 1.6833e-5
-Temps total (s) : 0.001199166
+Temps de construction (conflits + glouton) (s) : 0.0012757
+Temps d'amelioration 1-1 (s) : 2.13e-5
+Temps total (s) : 0.001297
 Valeur initiale : 174
 Valeur apres amelioration : 174
 
 ============================================================
 Instance : pb_500rnd1100.dat
-Temps de construction (conflits + glouton) (s) : 0.001156709
-Temps d'amelioration 1-1 (s) : 5.9e-5
-Temps total (s) : 0.001215709
+Temps de construction (conflits + glouton) (s) : 0.0013394
+Temps d'amelioration 1-1 (s) : 5.94e-5
+Temps total (s) : 0.0013988
 Valeur initiale : 375
 Valeur apres amelioration : 377
 
 ============================================================
 Instance : pb_500rnd1200.dat
-Temps de construction (conflits + glouton) (s) : 0.001308041
-Temps d'amelioration 1-1 (s) : 4.2625e-5
-Temps total (s) : 0.001350666
+Temps de construction (conflits + glouton) (s) : 0.0016413
+Temps d'amelioration 1-1 (s) : 7.55e-5
+Temps total (s) : 0.0017168
 Valeur initiale : 32
 Valeur apres amelioration : 32
 
 ============================================================
 Instance : pb_500rnd1300.dat
-Temps de construction (conflits + glouton) (s) : 0.001368042
-Temps d'amelioration 1-1 (s) : 2.9875e-5
-Temps total (s) : 0.001397917
+Temps de construction (conflits + glouton) (s) : 0.0020021
+Temps d'amelioration 1-1 (s) : 3.28e-5
+Temps total (s) : 0.0020349
 Valeur initiale : 432
 Valeur apres amelioration : 432
 
 ============================================================
 Instance : pb_500rnd1400.dat
-Temps de construction (conflits + glouton) (s) : 0.001497042
-Temps d'amelioration 1-1 (s) : 3.5458e-5
-Temps total (s) : 0.0015325
+Temps de construction (conflits + glouton) (s) : 0.0019299
+Temps d'amelioration 1-1 (s) : 3.74e-5
+Temps total (s) : 0.0019673
 Valeur initiale : 34
 Valeur apres amelioration : 34
 
 ============================================================
 Instance : pb_500rnd1500.dat
-Temps de construction (conflits + glouton) (s) : 0.001507791
-Temps d'amelioration 1-1 (s) : 2.3167e-5
-Temps total (s) : 0.001530958
+Temps de construction (conflits + glouton) (s) : 0.0019276
+Temps d'amelioration 1-1 (s) : 2.69e-5
+Temps total (s) : 0.0019545
 Valeur initiale : 1087
 Valeur apres amelioration : 1089
 
 ============================================================
 Instance : pb_500rnd1600.dat
-Temps de construction (conflits + glouton) (s) : 0.001578583
-Temps d'amelioration 1-1 (s) : 1.8792e-5
-Temps total (s) : 0.0015973749999999998
+Temps de construction (conflits + glouton) (s) : 0.0021516
+Temps d'amelioration 1-1 (s) : 2.28e-5
+Temps total (s) : 0.0021744
 Valeur initiale : 83
 Valeur apres amelioration : 83
 
 ============================================================
 Instance : pb_500rnd1700.dat
-Temps de construction (conflits + glouton) (s) : 0.001691333
-Temps d'amelioration 1-1 (s) : 0.000126834
-Temps total (s) : 0.0018181669999999999
+Temps de construction (conflits + glouton) (s) : 0.0018469
+Temps d'amelioration 1-1 (s) : 0.0001033
+Temps total (s) : 0.0019502
 Valeur initiale : 156
 Valeur apres amelioration : 157
 
 ============================================================
 Instance : pb_500rnd1800.dat
-Temps de construction (conflits + glouton) (s) : 0.00157575
-Temps d'amelioration 1-1 (s) : 4.3333e-5
-Temps total (s) : 0.001619083
+Temps de construction (conflits + glouton) (s) : 0.0018963
+Temps d'amelioration 1-1 (s) : 3.94e-5
+Temps total (s) : 0.0019357
 Valeur initiale : 11
 Valeur apres amelioration : 11

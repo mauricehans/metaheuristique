@@ -106,7 +106,7 @@ function acoSPP(C, conflits;
 
     phi = ones(length(C))
 
-    # Solution de départ, sans VND.
+    # solution de départ sans VND
     xbest = construireSolutionInitiale(C, conflits)
     zbest = dot(C, xbest)
 
@@ -115,7 +115,7 @@ function acoSPP(C, conflits;
     nbFourmis = 0
     t = 0
 
-    # À budget fixé, le temps remplace la limite d'itérations.
+    # à budget fixé le temps remplace la limite d'itérations
     while budgetSecondes === nothing ? t < iterations : ecoule() < budgetSecondes
         t += 1
         meilleurLot = nothing
@@ -128,7 +128,7 @@ function acoSPP(C, conflits;
                 break
             end
 
-            # Sans p_roulette fixé, on conserve le calendrier d'origine.
+            # sans p_roulette fixé on conserve le calendrier d'origine
             if p_roulette === nothing
                 progression = if budgetSecondes === nothing
                     (t - 1) / max(1, iterations - 1)
@@ -142,7 +142,7 @@ function acoSPP(C, conflits;
                 p = p_roulette
             end
 
-            # Construction brute : aucun VND dans la boucle des fourmis.
+            #construction brute, aucun VND dans la boucle des fourmis
             x = construireFourmi(C, conflits, phi, p, rng)
             z = dot(C, x)
             nbFourmis += 1
@@ -151,7 +151,7 @@ function acoSPP(C, conflits;
                 meilleurLot, zLot = x, z
             end
 
-            # Mise à jour immédiate, avant la construction suivante.
+            # mise à jour immédiate, avant la construction suivante
             for j in eachindex(phi)
                 if x[j]
                     phi[j] = min(phi_max, phi[j] + depot)
@@ -161,16 +161,16 @@ function acoSPP(C, conflits;
             end
         end
 
-        # Aucune fourmi n'a construit de solution dans ce lot.
+        # aucune fourmi n'a construit de solution dans ce lot
         meilleurLot === nothing && break
 
-        # On conserve la meilleure solution brute, même en cas de lot partiel.
+        #  conserve la meilleure solution brute
         if zLot > zbest
             xbest, zbest = meilleurLot, zLot
         end
 
-        # Au plus un VND par lot, sur la meilleure construction brute.
-        # Si le budget est déjà épuisé, on garde le résultat brut.
+        # au plus un VND par lot sur la meilleure construction brute
+        #si le budget est déjà épuisé, on garde le résultat brut
         if budgetSecondes === nothing || ecoule() < budgetSecondes
             xAmeliore = ameliorer(C, conflits, copy(meilleurLot))
             zAmeliore = dot(C, xAmeliore)
@@ -180,7 +180,7 @@ function acoSPP(C, conflits;
             end
         end
 
-        # Pas de second dépôt après le VND.
+        # pas de second dépôt après le VND
         stagnation = zbest > zAvantLot ? 0 : stagnation + 1
 
         if perturber && stagnation >= patience

@@ -1,0 +1,284 @@
+p_roulette : 0.75 | Budget : 0.50 s | Graines : 1:5
+Tailles de lot : (1, 2, 4, 8, 16, 32, 64, 128)
+
+=== pb_500rnd0100.dat ===
+lot  1 | graine 1 | score 317 | fourmis 511 | lots complets 511 | 0.527 s
+lot  2 | graine 1 | score 319 | fourmis 798 | lots complets 399 | 0.500 s
+lot  4 | graine 1 | score 308 | fourmis 1180 | lots complets 295 | 0.500 s
+lot  8 | graine 1 | score 322 | fourmis 1371 | lots complets 171 | 0.500 s
+lot 16 | graine 1 | score 319 | fourmis 1498 | lots complets 93 | 0.500 s
+lot 32 | graine 1 | score 319 | fourmis 1450 | lots complets 45 | 0.500 s
+lot 64 | graine 1 | score 319 | fourmis 1560 | lots complets 24 | 0.500 s
+lot 128 | graine 1 | score 308 | fourmis 1505 | lots complets 11 | 0.500 s
+lot 128 | graine 2 | score 311 | fourmis 1540 | lots complets 12 | 0.500 s
+lot  1 | graine 2 | score 317 | fourmis 521 | lots complets 521 | 0.500 s
+lot  2 | graine 2 | score 313 | fourmis 870 | lots complets 435 | 0.500 s
+lot  4 | graine 2 | score 319 | fourmis 1049 | lots complets 262 | 0.500 s
+lot  8 | graine 2 | score 319 | fourmis 1412 | lots complets 176 | 0.500 s
+lot 16 | graine 2 | score 319 | fourmis 1524 | lots complets 95 | 0.500 s
+lot 32 | graine 2 | score 319 | fourmis 1550 | lots complets 48 | 0.500 s
+lot 64 | graine 2 | score 322 | fourmis 1585 | lots complets 24 | 0.500 s
+lot 64 | graine 3 | score 323 | fourmis 1397 | lots complets 21 | 0.500 s
+lot 128 | graine 3 | score 323 | fourmis 1559 | lots complets 12 | 0.500 s
+lot  1 | graine 3 | score 315 | fourmis 535 | lots complets 535 | 0.500 s
+lot  2 | graine 3 | score 319 | fourmis 880 | lots complets 440 | 0.501 s
+lot  4 | graine 3 | score 322 | fourmis 1209 | lots complets 302 | 0.500 s
+lot  8 | graine 3 | score 319 | fourmis 1376 | lots complets 172 | 0.500 s
+lot 16 | graine 3 | score 323 | fourmis 1312 | lots complets 82 | 0.500 s
+lot 32 | graine 3 | score 323 | fourmis 1513 | lots complets 47 | 0.500 s
+lot 32 | graine 4 | score 319 | fourmis 1579 | lots complets 49 | 0.500 s
+lot 64 | graine 4 | score 318 | fourmis 1519 | lots complets 23 | 0.501 s
+lot 128 | graine 4 | score 311 | fourmis 1506 | lots complets 11 | 0.500 s
+lot  1 | graine 4 | score 309 | fourmis 496 | lots complets 496 | 0.501 s
+lot  2 | graine 4 | score 322 | fourmis 878 | lots complets 439 | 0.500 s
+lot  4 | graine 4 | score 322 | fourmis 1228 | lots complets 307 | 0.500 s
+lot  8 | graine 4 | score 318 | fourmis 1281 | lots complets 160 | 0.500 s
+lot 16 | graine 4 | score 322 | fourmis 1294 | lots complets 80 | 0.500 s
+lot 16 | graine 5 | score 318 | fourmis 1342 | lots complets 83 | 0.500 s
+lot 32 | graine 5 | score 308 | fourmis 1551 | lots complets 48 | 0.500 s
+lot 64 | graine 5 | score 309 | fourmis 1532 | lots complets 23 | 0.500 s
+lot 128 | graine 5 | score 309 | fourmis 1461 | lots complets 11 | 0.500 s
+lot  1 | graine 5 | score 307 | fourmis 530 | lots complets 530 | 0.501 s
+lot  2 | graine 5 | score 319 | fourmis 886 | lots complets 443 | 0.500 s
+lot  4 | graine 5 | score 318 | fourmis 1224 | lots complets 306 | 0.500 s
+lot  8 | graine 5 | score 322 | fourmis 1405 | lots complets 175 | 0.500 s
+
+Résumé de pb_500rnd0100.dat (référence observée : 323)
+lot  1 | moyenne 313.00 | max 317 | rang 8.0 | référence 0/5 | écart 3.096 % | lots complets moy. 518.6
+lot  2 | moyenne 318.40 | max 322 | rang 6.0 | référence 0/5 | écart 1.424 % | lots complets moy. 431.2
+lot  4 | moyenne 317.80 | max 322 | rang 6.0 | référence 0/5 | écart 1.610 % | lots complets moy. 294.4
+lot  8 | moyenne 320.00 | max 322 | rang 6.0 | référence 0/5 | écart 0.929 % | lots complets moy. 170.8
+lot 16 | moyenne 320.20 | max 323 | rang 2.5 | référence 1/5 | écart 0.867 % | lots complets moy. 86.6
+lot 32 | moyenne 317.60 | max 323 | rang 2.5 | référence 1/5 | écart 1.672 % | lots complets moy. 47.4
+lot 64 | moyenne 318.20 | max 323 | rang 2.5 | référence 1/5 | écart 1.486 % | lots complets moy. 23.0
+lot 128 | moyenne 312.40 | max 323 | rang 2.5 | référence 1/5 | écart 3.282 % | lots complets moy. 11.4
+
+=== pb_1000rnd0100.dat ===
+lot  1 | graine 1 | score 67 | fourmis 93 | lots complets 93 | 0.506 s
+lot  2 | graine 1 | score 67 | fourmis 168 | lots complets 84 | 0.501 s
+lot  4 | graine 1 | score 67 | fourmis 255 | lots complets 63 | 0.500 s
+lot  8 | graine 1 | score 59 | fourmis 368 | lots complets 46 | 0.501 s
+lot 16 | graine 1 | score 67 | fourmis 432 | lots complets 27 | 0.501 s
+lot 32 | graine 1 | score 59 | fourmis 465 | lots complets 14 | 0.501 s
+lot 64 | graine 1 | score 59 | fourmis 465 | lots complets 7 | 0.501 s
+lot 128 | graine 1 | score 59 | fourmis 449 | lots complets 3 | 0.501 s
+lot 128 | graine 2 | score 67 | fourmis 471 | lots complets 3 | 0.500 s
+lot  1 | graine 2 | score 59 | fourmis 103 | lots complets 103 | 0.501 s
+lot  2 | graine 2 | score 59 | fourmis 190 | lots complets 95 | 0.503 s
+lot  4 | graine 2 | score 59 | fourmis 276 | lots complets 69 | 0.502 s
+lot  8 | graine 2 | score 57 | fourmis 360 | lots complets 45 | 0.500 s
+lot 16 | graine 2 | score 57 | fourmis 444 | lots complets 27 | 0.501 s
+lot 32 | graine 2 | score 67 | fourmis 474 | lots complets 14 | 0.501 s
+lot 64 | graine 2 | score 67 | fourmis 472 | lots complets 7 | 0.502 s
+lot 64 | graine 3 | score 67 | fourmis 476 | lots complets 7 | 0.500 s
+lot 128 | graine 3 | score 67 | fourmis 438 | lots complets 3 | 0.500 s
+lot  1 | graine 3 | score 59 | fourmis 102 | lots complets 102 | 0.501 s
+lot  2 | graine 3 | score 59 | fourmis 195 | lots complets 97 | 0.500 s
+lot  4 | graine 3 | score 59 | fourmis 301 | lots complets 75 | 0.501 s
+lot  8 | graine 3 | score 67 | fourmis 344 | lots complets 43 | 0.503 s
+lot 16 | graine 3 | score 67 | fourmis 387 | lots complets 24 | 0.500 s
+lot 32 | graine 3 | score 67 | fourmis 458 | lots complets 14 | 0.500 s
+lot 32 | graine 4 | score 59 | fourmis 461 | lots complets 14 | 0.500 s
+lot 64 | graine 4 | score 59 | fourmis 482 | lots complets 7 | 0.501 s
+lot 128 | graine 4 | score 59 | fourmis 491 | lots complets 3 | 0.501 s
+lot  1 | graine 4 | score 59 | fourmis 97 | lots complets 97 | 0.503 s
+lot  2 | graine 4 | score 57 | fourmis 190 | lots complets 95 | 0.501 s
+lot  4 | graine 4 | score 59 | fourmis 291 | lots complets 72 | 0.500 s
+lot  8 | graine 4 | score 59 | fourmis 400 | lots complets 50 | 0.501 s
+lot 16 | graine 4 | score 67 | fourmis 409 | lots complets 25 | 0.501 s
+lot 16 | graine 5 | score 59 | fourmis 432 | lots complets 27 | 0.501 s
+lot 32 | graine 5 | score 59 | fourmis 403 | lots complets 12 | 0.500 s
+lot 64 | graine 5 | score 59 | fourmis 486 | lots complets 7 | 0.501 s
+lot 128 | graine 5 | score 59 | fourmis 467 | lots complets 3 | 0.500 s
+lot  1 | graine 5 | score 59 | fourmis 105 | lots complets 105 | 0.502 s
+lot  2 | graine 5 | score 57 | fourmis 194 | lots complets 97 | 0.501 s
+lot  4 | graine 5 | score 57 | fourmis 306 | lots complets 76 | 0.501 s
+lot  8 | graine 5 | score 59 | fourmis 408 | lots complets 51 | 0.501 s
+
+Résumé de pb_1000rnd0100.dat (référence observée : 67)
+lot  1 | moyenne 60.60 | max 67 | rang 4.5 | référence 1/5 | écart 9.552 % | lots complets moy. 100.0
+lot  2 | moyenne 59.80 | max 67 | rang 4.5 | référence 1/5 | écart 10.746 % | lots complets moy. 93.6
+lot  4 | moyenne 60.20 | max 67 | rang 4.5 | référence 1/5 | écart 10.149 % | lots complets moy. 71.0
+lot  8 | moyenne 60.20 | max 67 | rang 4.5 | référence 1/5 | écart 10.149 % | lots complets moy. 47.0
+lot 16 | moyenne 63.40 | max 67 | rang 4.5 | référence 3/5 | écart 5.373 % | lots complets moy. 26.0
+lot 32 | moyenne 62.20 | max 67 | rang 4.5 | référence 2/5 | écart 7.164 % | lots complets moy. 13.6
+lot 64 | moyenne 62.20 | max 67 | rang 4.5 | référence 2/5 | écart 7.164 % | lots complets moy. 7.0
+lot 128 | moyenne 62.20 | max 67 | rang 4.5 | référence 2/5 | écart 7.164 % | lots complets moy. 3.0
+
+=== pb_1000rnd0800.dat ===
+lot  1 | graine 1 | score 163 | fourmis 525 | lots complets 525 | 0.500 s
+lot  2 | graine 1 | score 163 | fourmis 604 | lots complets 302 | 0.500 s
+lot  4 | graine 1 | score 166 | fourmis 739 | lots complets 184 | 0.500 s
+lot  8 | graine 1 | score 168 | fourmis 753 | lots complets 94 | 0.500 s
+lot 16 | graine 1 | score 167 | fourmis 755 | lots complets 47 | 0.500 s
+lot 32 | graine 1 | score 167 | fourmis 788 | lots complets 24 | 0.500 s
+lot 64 | graine 1 | score 167 | fourmis 643 | lots complets 10 | 0.500 s
+lot 128 | graine 1 | score 167 | fourmis 773 | lots complets 6 | 0.501 s
+lot 128 | graine 2 | score 170 | fourmis 756 | lots complets 5 | 0.500 s
+lot  1 | graine 2 | score 163 | fourmis 607 | lots complets 607 | 0.500 s
+lot  2 | graine 2 | score 163 | fourmis 684 | lots complets 342 | 0.500 s
+lot  4 | graine 2 | score 166 | fourmis 685 | lots complets 171 | 0.512 s
+lot  8 | graine 2 | score 167 | fourmis 694 | lots complets 86 | 0.500 s
+lot 16 | graine 2 | score 170 | fourmis 758 | lots complets 47 | 0.500 s
+lot 32 | graine 2 | score 171 | fourmis 765 | lots complets 23 | 0.501 s
+lot 64 | graine 2 | score 170 | fourmis 769 | lots complets 12 | 0.500 s
+lot 64 | graine 3 | score 167 | fourmis 780 | lots complets 12 | 0.500 s
+lot 128 | graine 3 | score 167 | fourmis 769 | lots complets 6 | 0.500 s
+lot  1 | graine 3 | score 163 | fourmis 570 | lots complets 570 | 0.500 s
+lot  2 | graine 3 | score 163 | fourmis 650 | lots complets 325 | 0.500 s
+lot  4 | graine 3 | score 169 | fourmis 731 | lots complets 182 | 0.500 s
+lot  8 | graine 3 | score 167 | fourmis 680 | lots complets 85 | 0.500 s
+lot 16 | graine 3 | score 167 | fourmis 734 | lots complets 45 | 0.501 s
+lot 32 | graine 3 | score 168 | fourmis 724 | lots complets 22 | 0.500 s
+lot 32 | graine 4 | score 167 | fourmis 775 | lots complets 24 | 0.500 s
+lot 64 | graine 4 | score 167 | fourmis 752 | lots complets 11 | 0.500 s
+lot 128 | graine 4 | score 167 | fourmis 745 | lots complets 5 | 0.501 s
+lot  1 | graine 4 | score 163 | fourmis 611 | lots complets 611 | 0.500 s
+lot  2 | graine 4 | score 163 | fourmis 629 | lots complets 314 | 0.500 s
+lot  4 | graine 4 | score 166 | fourmis 729 | lots complets 182 | 0.500 s
+lot  8 | graine 4 | score 170 | fourmis 720 | lots complets 90 | 0.500 s
+lot 16 | graine 4 | score 168 | fourmis 675 | lots complets 42 | 0.501 s
+lot 16 | graine 5 | score 168 | fourmis 672 | lots complets 42 | 0.501 s
+lot 32 | graine 5 | score 167 | fourmis 758 | lots complets 23 | 0.500 s
+lot 64 | graine 5 | score 168 | fourmis 760 | lots complets 11 | 0.500 s
+lot 128 | graine 5 | score 167 | fourmis 763 | lots complets 5 | 0.500 s
+lot  1 | graine 5 | score 163 | fourmis 623 | lots complets 623 | 0.501 s
+lot  2 | graine 5 | score 163 | fourmis 617 | lots complets 308 | 0.500 s
+lot  4 | graine 5 | score 168 | fourmis 734 | lots complets 183 | 0.500 s
+lot  8 | graine 5 | score 168 | fourmis 701 | lots complets 87 | 0.501 s
+
+Résumé de pb_1000rnd0800.dat (référence observée : 171)
+lot  1 | moyenne 163.00 | max 163 | rang 7.5 | référence 0/5 | écart 4.678 % | lots complets moy. 587.2
+lot  2 | moyenne 163.00 | max 163 | rang 7.5 | référence 0/5 | écart 4.678 % | lots complets moy. 318.2
+lot  4 | moyenne 167.00 | max 169 | rang 6.0 | référence 0/5 | écart 2.339 % | lots complets moy. 180.4
+lot  8 | moyenne 168.00 | max 170 | rang 3.5 | référence 0/5 | écart 1.754 % | lots complets moy. 88.4
+lot 16 | moyenne 168.00 | max 170 | rang 3.5 | référence 0/5 | écart 1.754 % | lots complets moy. 44.6
+lot 32 | moyenne 168.00 | max 171 | rang 1.0 | référence 1/5 | écart 1.754 % | lots complets moy. 23.2
+lot 64 | moyenne 167.80 | max 170 | rang 3.5 | référence 0/5 | écart 1.871 % | lots complets moy. 11.2
+lot 128 | moyenne 167.60 | max 170 | rang 3.5 | référence 0/5 | écart 1.988 % | lots complets moy. 5.4
+
+=== pb_2000rnd0100.dat ===
+lot  1 | graine 1 | score 40 | fourmis 26 | lots complets 26 | 0.507 s
+lot  2 | graine 1 | score 40 | fourmis 44 | lots complets 22 | 0.502 s
+lot  4 | graine 1 | score 40 | fourmis 73 | lots complets 18 | 0.504 s
+lot  8 | graine 1 | score 40 | fourmis 102 | lots complets 12 | 0.501 s
+lot 16 | graine 1 | score 40 | fourmis 98 | lots complets 6 | 0.502 s
+lot 32 | graine 1 | score 40 | fourmis 124 | lots complets 3 | 0.502 s
+lot 64 | graine 1 | score 40 | fourmis 127 | lots complets 1 | 0.503 s
+lot 128 | graine 1 | score 40 | fourmis 131 | lots complets 1 | 0.503 s
+lot 128 | graine 2 | score 38 | fourmis 130 | lots complets 1 | 0.501 s
+lot  1 | graine 2 | score 40 | fourmis 21 | lots complets 21 | 0.506 s
+lot  2 | graine 2 | score 40 | fourmis 39 | lots complets 19 | 0.502 s
+lot  4 | graine 2 | score 40 | fourmis 53 | lots complets 13 | 0.503 s
+lot  8 | graine 2 | score 37 | fourmis 96 | lots complets 12 | 0.500 s
+lot 16 | graine 2 | score 37 | fourmis 112 | lots complets 7 | 0.501 s
+lot 32 | graine 2 | score 37 | fourmis 115 | lots complets 3 | 0.500 s
+lot 64 | graine 2 | score 38 | fourmis 125 | lots complets 1 | 0.502 s
+lot 64 | graine 3 | score 38 | fourmis 128 | lots complets 2 | 0.502 s
+lot 128 | graine 3 | score 40 | fourmis 128 | lots complets 1 | 0.504 s
+lot  1 | graine 3 | score 40 | fourmis 20 | lots complets 20 | 0.515 s
+lot  2 | graine 3 | score 40 | fourmis 34 | lots complets 17 | 0.500 s
+lot  4 | graine 3 | score 40 | fourmis 76 | lots complets 19 | 0.501 s
+lot  8 | graine 3 | score 40 | fourmis 88 | lots complets 11 | 0.508 s
+lot 16 | graine 3 | score 40 | fourmis 108 | lots complets 6 | 0.503 s
+lot 32 | graine 3 | score 33 | fourmis 113 | lots complets 3 | 0.502 s
+lot 32 | graine 4 | score 38 | fourmis 116 | lots complets 3 | 0.503 s
+lot 64 | graine 4 | score 38 | fourmis 124 | lots complets 1 | 0.500 s
+lot 128 | graine 4 | score 38 | fourmis 128 | lots complets 1 | 0.500 s
+lot  1 | graine 4 | score 40 | fourmis 20 | lots complets 20 | 0.514 s
+lot  2 | graine 4 | score 40 | fourmis 38 | lots complets 19 | 0.504 s
+lot  4 | graine 4 | score 40 | fourmis 61 | lots complets 15 | 0.501 s
+lot  8 | graine 4 | score 40 | fourmis 96 | lots complets 12 | 0.504 s
+lot 16 | graine 4 | score 38 | fourmis 111 | lots complets 6 | 0.503 s
+lot 16 | graine 5 | score 40 | fourmis 108 | lots complets 6 | 0.503 s
+lot 32 | graine 5 | score 40 | fourmis 123 | lots complets 3 | 0.502 s
+lot 64 | graine 5 | score 40 | fourmis 119 | lots complets 1 | 0.501 s
+lot 128 | graine 5 | score 40 | fourmis 122 | lots complets 0 | 0.502 s
+lot  1 | graine 5 | score 40 | fourmis 24 | lots complets 24 | 0.515 s
+lot  2 | graine 5 | score 40 | fourmis 41 | lots complets 20 | 0.501 s
+lot  4 | graine 5 | score 40 | fourmis 72 | lots complets 18 | 0.506 s
+lot  8 | graine 5 | score 40 | fourmis 103 | lots complets 12 | 0.501 s
+
+Résumé de pb_2000rnd0100.dat (référence observée : 40)
+lot  1 | moyenne 40.00 | max 40 | rang 4.5 | référence 5/5 | écart 0.000 % | lots complets moy. 22.2
+lot  2 | moyenne 40.00 | max 40 | rang 4.5 | référence 5/5 | écart 0.000 % | lots complets moy. 19.4
+lot  4 | moyenne 40.00 | max 40 | rang 4.5 | référence 5/5 | écart 0.000 % | lots complets moy. 16.6
+lot  8 | moyenne 39.40 | max 40 | rang 4.5 | référence 4/5 | écart 1.500 % | lots complets moy. 11.8
+lot 16 | moyenne 39.00 | max 40 | rang 4.5 | référence 3/5 | écart 2.500 % | lots complets moy. 6.2
+lot 32 | moyenne 37.60 | max 40 | rang 4.5 | référence 2/5 | écart 6.000 % | lots complets moy. 3.0
+lot 64 | moyenne 38.80 | max 40 | rang 4.5 | référence 2/5 | écart 3.000 % | lots complets moy. 1.2
+lot 128 | moyenne 39.20 | max 40 | rang 4.5 | référence 3/5 | écart 2.000 % | lots complets moy. 0.8
+
+=== pb_2000rnd0800.dat ===
+lot  1 | graine 1 | score 119 | fourmis 155 | lots complets 155 | 0.501 s
+lot  2 | graine 1 | score 119 | fourmis 189 | lots complets 94 | 0.501 s
+lot  4 | graine 1 | score 119 | fourmis 226 | lots complets 56 | 0.501 s
+lot  8 | graine 1 | score 119 | fourmis 234 | lots complets 29 | 0.503 s
+lot 16 | graine 1 | score 119 | fourmis 238 | lots complets 14 | 0.502 s
+lot 32 | graine 1 | score 122 | fourmis 245 | lots complets 7 | 0.501 s
+lot 64 | graine 1 | score 122 | fourmis 227 | lots complets 3 | 0.500 s
+lot 128 | graine 1 | score 122 | fourmis 221 | lots complets 1 | 0.501 s
+lot 128 | graine 2 | score 119 | fourmis 244 | lots complets 1 | 0.501 s
+lot  1 | graine 2 | score 119 | fourmis 178 | lots complets 178 | 0.500 s
+lot  2 | graine 2 | score 119 | fourmis 200 | lots complets 100 | 0.500 s
+lot  4 | graine 2 | score 119 | fourmis 219 | lots complets 54 | 0.501 s
+lot  8 | graine 2 | score 119 | fourmis 216 | lots complets 27 | 0.501 s
+lot 16 | graine 2 | score 120 | fourmis 214 | lots complets 13 | 0.501 s
+lot 32 | graine 2 | score 119 | fourmis 243 | lots complets 7 | 0.500 s
+lot 64 | graine 2 | score 119 | fourmis 236 | lots complets 3 | 0.501 s
+lot 64 | graine 3 | score 120 | fourmis 242 | lots complets 3 | 0.500 s
+lot 128 | graine 3 | score 120 | fourmis 239 | lots complets 1 | 0.501 s
+lot  1 | graine 3 | score 119 | fourmis 179 | lots complets 179 | 0.500 s
+lot  2 | graine 3 | score 119 | fourmis 206 | lots complets 103 | 0.500 s
+lot  4 | graine 3 | score 119 | fourmis 229 | lots complets 57 | 0.501 s
+lot  8 | graine 3 | score 119 | fourmis 240 | lots complets 30 | 0.501 s
+lot 16 | graine 3 | score 119 | fourmis 187 | lots complets 11 | 0.501 s
+lot 32 | graine 3 | score 120 | fourmis 240 | lots complets 7 | 0.502 s
+lot 32 | graine 4 | score 122 | fourmis 230 | lots complets 7 | 0.501 s
+lot 64 | graine 4 | score 122 | fourmis 228 | lots complets 3 | 0.501 s
+lot 128 | graine 4 | score 122 | fourmis 232 | lots complets 1 | 0.501 s
+lot  1 | graine 4 | score 119 | fourmis 179 | lots complets 179 | 0.501 s
+lot  2 | graine 4 | score 119 | fourmis 206 | lots complets 103 | 0.500 s
+lot  4 | graine 4 | score 119 | fourmis 230 | lots complets 57 | 0.500 s
+lot  8 | graine 4 | score 123 | fourmis 232 | lots complets 29 | 0.500 s
+lot 16 | graine 4 | score 120 | fourmis 205 | lots complets 12 | 0.501 s
+lot 16 | graine 5 | score 120 | fourmis 234 | lots complets 14 | 0.502 s
+lot 32 | graine 5 | score 121 | fourmis 221 | lots complets 6 | 0.500 s
+lot 64 | graine 5 | score 121 | fourmis 250 | lots complets 3 | 0.502 s
+lot 128 | graine 5 | score 119 | fourmis 208 | lots complets 1 | 0.501 s
+lot  1 | graine 5 | score 119 | fourmis 179 | lots complets 179 | 0.502 s
+lot  2 | graine 5 | score 119 | fourmis 206 | lots complets 103 | 0.501 s
+lot  4 | graine 5 | score 119 | fourmis 228 | lots complets 57 | 0.500 s
+lot  8 | graine 5 | score 119 | fourmis 235 | lots complets 29 | 0.501 s
+
+Résumé de pb_2000rnd0800.dat (référence observée : 123)
+lot  1 | moyenne 119.00 | max 119 | rang 7.0 | référence 0/5 | écart 3.252 % | lots complets moy. 174.0
+lot  2 | moyenne 119.00 | max 119 | rang 7.0 | référence 0/5 | écart 3.252 % | lots complets moy. 100.6
+lot  4 | moyenne 119.00 | max 119 | rang 7.0 | référence 0/5 | écart 3.252 % | lots complets moy. 56.2
+lot  8 | moyenne 119.80 | max 123 | rang 1.0 | référence 1/5 | écart 2.602 % | lots complets moy. 28.8
+lot 16 | moyenne 119.60 | max 120 | rang 5.0 | référence 0/5 | écart 2.764 % | lots complets moy. 12.8
+lot 32 | moyenne 120.80 | max 122 | rang 3.0 | référence 0/5 | écart 1.789 % | lots complets moy. 6.8
+lot 64 | moyenne 120.80 | max 122 | rang 3.0 | référence 0/5 | écart 1.789 % | lots complets moy. 3.0
+lot 128 | moyenne 120.40 | max 122 | rang 3.0 | référence 0/5 | écart 2.114 % | lots complets moy. 1.0
+
+=== Classement par écart moyen ===
+lot 16 | écart moyen 2.652 %
+lot 64 | écart moyen 3.062 %
+lot 128 | écart moyen 3.310 %
+lot  8 | écart moyen 3.387 %
+lot  4 | écart moyen 3.470 %
+lot 32 | écart moyen 3.676 %
+lot  2 | écart moyen 4.020 %
+lot  1 | écart moyen 4.116 %
+
+=== Classement par somme des rangs sur les maxima ===
+place 1.0 | lot 32 | rang total 15.5 | écart moyen 3.676 %
+place 2.5 | lot 64 | rang total 18.0 | écart moyen 3.062 %
+place 2.5 | lot 128 | rang total 18.0 | écart moyen 3.310 %
+place 4.0 | lot  8 | rang total 19.5 | écart moyen 3.387 %
+place 5.0 | lot 16 | rang total 20.0 | écart moyen 2.652 %
+place 6.0 | lot  4 | rang total 28.0 | écart moyen 3.470 %
+place 7.0 | lot  2 | rang total 29.5 | écart moyen 4.020 %
+place 8.0 | lot  1 | rang total 31.5 | écart moyen 4.116 %
+
+Résultats : C:\Users\ngome\OneDrive - Université de La Rochelle\Documents\cours\M1\metaheuristique\TP noah\EI\resultats_test2_nouvel_aco_0p5s

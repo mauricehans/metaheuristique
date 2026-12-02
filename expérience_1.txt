@@ -1,0 +1,188 @@
+Lot : 8 | Budget : 0.5 s | Graines : 1:5
+Probabilités testées : (0.0, 0.25, 0.5, 0.75, 1.0)
+
+=== pb_500rnd0100.dat ===
+p = 0.00 | graine 1 | score retour 306 | fourmis 1369 | 0.500 s
+p = 0.25 | graine 1 | score retour 306 | fourmis 1486 | 0.500 s
+p = 0.50 | graine 1 | score retour 307 | fourmis 1326 | 0.500 s
+p = 0.75 | graine 1 | score retour 322 | fourmis 1434 | 0.500 s
+p = 1.00 | graine 1 | score retour 318 | fourmis 1344 | 0.500 s
+p = 1.00 | graine 2 | score retour 318 | fourmis 1348 | 0.500 s
+p = 0.00 | graine 2 | score retour 306 | fourmis 1585 | 0.500 s
+p = 0.25 | graine 2 | score retour 306 | fourmis 1477 | 0.500 s
+p = 0.50 | graine 2 | score retour 319 | fourmis 1434 | 0.500 s
+p = 0.75 | graine 2 | score retour 319 | fourmis 1438 | 0.500 s
+p = 0.75 | graine 3 | score retour 319 | fourmis 1350 | 0.500 s
+p = 1.00 | graine 3 | score retour 306 | fourmis 1243 | 0.500 s
+p = 0.00 | graine 3 | score retour 306 | fourmis 1287 | 0.500 s
+p = 0.25 | graine 3 | score retour 306 | fourmis 1283 | 0.500 s
+p = 0.50 | graine 3 | score retour 319 | fourmis 1448 | 0.500 s
+p = 0.50 | graine 4 | score retour 306 | fourmis 1489 | 0.500 s
+p = 0.75 | graine 4 | score retour 319 | fourmis 1427 | 0.500 s
+p = 1.00 | graine 4 | score retour 319 | fourmis 1291 | 0.500 s
+p = 0.00 | graine 4 | score retour 306 | fourmis 1544 | 0.500 s
+p = 0.25 | graine 4 | score retour 319 | fourmis 1541 | 0.500 s
+p = 0.25 | graine 5 | score retour 306 | fourmis 1575 | 0.500 s
+p = 0.50 | graine 5 | score retour 306 | fourmis 1423 | 0.500 s
+p = 0.75 | graine 5 | score retour 322 | fourmis 1241 | 0.500 s
+p = 1.00 | graine 5 | score retour 314 | fourmis 1348 | 0.500 s
+p = 0.00 | graine 5 | score retour 306 | fourmis 1608 | 0.500 s
+
+Résumé de pb_500rnd0100.dat (référence observée : 322)
+p = 0.00 | moyenne 306.00 | min 306 | max 306 | rang max 5.0 | référence 0/5 | écart 4.969 % | fourmis moy. 1478.6
+p = 0.25 | moyenne 308.60 | min 306 | max 319 | rang max 3.0 | référence 0/5 | écart 4.161 % | fourmis moy. 1472.4
+p = 0.50 | moyenne 311.40 | min 306 | max 319 | rang max 3.0 | référence 0/5 | écart 3.292 % | fourmis moy. 1424.0
+p = 0.75 | moyenne 320.20 | min 319 | max 322 | rang max 1.0 | référence 2/5 | écart 0.559 % | fourmis moy. 1378.0
+p = 1.00 | moyenne 315.00 | min 306 | max 319 | rang max 3.0 | référence 0/5 | écart 2.174 % | fourmis moy. 1314.8
+
+=== pb_1000rnd0100.dat ===
+p = 0.00 | graine 1 | score retour 49 | fourmis 392 | 0.500 s
+p = 0.25 | graine 1 | score retour 54 | fourmis 364 | 0.533 s
+p = 0.50 | graine 1 | score retour 59 | fourmis 393 | 0.501 s
+p = 0.75 | graine 1 | score retour 59 | fourmis 361 | 0.500 s
+p = 1.00 | graine 1 | score retour 57 | fourmis 288 | 0.502 s
+p = 1.00 | graine 2 | score retour 57 | fourmis 347 | 0.500 s
+p = 0.00 | graine 2 | score retour 49 | fourmis 383 | 0.501 s
+p = 0.25 | graine 2 | score retour 49 | fourmis 397 | 0.501 s
+p = 0.50 | graine 2 | score retour 57 | fourmis 397 | 0.501 s
+p = 0.75 | graine 2 | score retour 57 | fourmis 385 | 0.500 s
+p = 0.75 | graine 3 | score retour 67 | fourmis 368 | 0.503 s
+p = 1.00 | graine 3 | score retour 57 | fourmis 360 | 0.500 s
+p = 0.00 | graine 3 | score retour 49 | fourmis 376 | 0.501 s
+p = 0.25 | graine 3 | score retour 59 | fourmis 394 | 0.501 s
+p = 0.50 | graine 3 | score retour 56 | fourmis 365 | 0.521 s
+p = 0.50 | graine 4 | score retour 54 | fourmis 369 | 0.501 s
+p = 0.75 | graine 4 | score retour 59 | fourmis 400 | 0.500 s
+p = 1.00 | graine 4 | score retour 59 | fourmis 369 | 0.500 s
+p = 0.00 | graine 4 | score retour 49 | fourmis 396 | 0.501 s
+p = 0.25 | graine 4 | score retour 56 | fourmis 392 | 0.501 s
+p = 0.25 | graine 5 | score retour 59 | fourmis 391 | 0.500 s
+p = 0.50 | graine 5 | score retour 59 | fourmis 393 | 0.500 s
+p = 0.75 | graine 5 | score retour 59 | fourmis 394 | 0.500 s
+p = 1.00 | graine 5 | score retour 59 | fourmis 384 | 0.503 s
+p = 0.00 | graine 5 | score retour 49 | fourmis 381 | 0.501 s
+
+Résumé de pb_1000rnd0100.dat (référence observée : 67)
+p = 0.00 | moyenne 49.00 | min 49 | max 49 | rang max 5.0 | référence 0/5 | écart 26.866 % | fourmis moy. 385.6
+p = 0.25 | moyenne 55.40 | min 49 | max 59 | rang max 3.0 | référence 0/5 | écart 17.313 % | fourmis moy. 387.6
+p = 0.50 | moyenne 57.00 | min 54 | max 59 | rang max 3.0 | référence 0/5 | écart 14.925 % | fourmis moy. 383.4
+p = 0.75 | moyenne 60.20 | min 57 | max 67 | rang max 1.0 | référence 1/5 | écart 10.149 % | fourmis moy. 381.6
+p = 1.00 | moyenne 57.80 | min 57 | max 59 | rang max 3.0 | référence 0/5 | écart 13.731 % | fourmis moy. 349.6
+
+=== pb_1000rnd0800.dat ===
+p = 0.00 | graine 1 | score retour 163 | fourmis 719 | 0.501 s
+p = 0.25 | graine 1 | score retour 170 | fourmis 730 | 0.500 s
+p = 0.50 | graine 1 | score retour 169 | fourmis 741 | 0.500 s
+p = 0.75 | graine 1 | score retour 168 | fourmis 768 | 0.501 s
+p = 1.00 | graine 1 | score retour 169 | fourmis 749 | 0.501 s
+p = 1.00 | graine 2 | score retour 167 | fourmis 791 | 0.500 s
+p = 0.00 | graine 2 | score retour 163 | fourmis 731 | 0.501 s
+p = 0.25 | graine 2 | score retour 166 | fourmis 723 | 0.500 s
+p = 0.50 | graine 2 | score retour 168 | fourmis 739 | 0.500 s
+p = 0.75 | graine 2 | score retour 167 | fourmis 710 | 0.500 s
+p = 0.75 | graine 3 | score retour 167 | fourmis 777 | 0.500 s
+p = 1.00 | graine 3 | score retour 167 | fourmis 752 | 0.500 s
+p = 0.00 | graine 3 | score retour 163 | fourmis 726 | 0.500 s
+p = 0.25 | graine 3 | score retour 169 | fourmis 740 | 0.501 s
+p = 0.50 | graine 3 | score retour 167 | fourmis 749 | 0.500 s
+p = 0.50 | graine 4 | score retour 169 | fourmis 741 | 0.500 s
+p = 0.75 | graine 4 | score retour 170 | fourmis 686 | 0.501 s
+p = 1.00 | graine 4 | score retour 170 | fourmis 673 | 0.500 s
+p = 0.00 | graine 4 | score retour 163 | fourmis 614 | 0.500 s
+p = 0.25 | graine 4 | score retour 169 | fourmis 595 | 0.501 s
+p = 0.25 | graine 5 | score retour 168 | fourmis 633 | 0.501 s
+p = 0.50 | graine 5 | score retour 169 | fourmis 755 | 0.500 s
+p = 0.75 | graine 5 | score retour 168 | fourmis 759 | 0.500 s
+p = 1.00 | graine 5 | score retour 169 | fourmis 780 | 0.500 s
+p = 0.00 | graine 5 | score retour 163 | fourmis 657 | 0.500 s
+
+Résumé de pb_1000rnd0800.dat (référence observée : 170)
+p = 0.00 | moyenne 163.00 | min 163 | max 163 | rang max 5.0 | référence 0/5 | écart 4.118 % | fourmis moy. 689.4
+p = 0.25 | moyenne 168.40 | min 166 | max 170 | rang max 2.0 | référence 1/5 | écart 0.941 % | fourmis moy. 684.2
+p = 0.50 | moyenne 168.40 | min 167 | max 169 | rang max 4.0 | référence 0/5 | écart 0.941 % | fourmis moy. 745.0
+p = 0.75 | moyenne 168.00 | min 167 | max 170 | rang max 2.0 | référence 1/5 | écart 1.176 % | fourmis moy. 740.0
+p = 1.00 | moyenne 168.40 | min 167 | max 170 | rang max 2.0 | référence 1/5 | écart 0.941 % | fourmis moy. 749.0
+
+=== pb_2000rnd0100.dat ===
+p = 0.00 | graine 1 | score retour 32 | fourmis 104 | 0.503 s
+p = 0.25 | graine 1 | score retour 40 | fourmis 95 | 0.504 s
+p = 0.50 | graine 1 | score retour 40 | fourmis 96 | 0.501 s
+p = 0.75 | graine 1 | score retour 40 | fourmis 88 | 0.502 s
+p = 1.00 | graine 1 | score retour 40 | fourmis 96 | 0.503 s
+p = 1.00 | graine 2 | score retour 40 | fourmis 96 | 0.504 s
+p = 0.00 | graine 2 | score retour 32 | fourmis 94 | 0.501 s
+p = 0.25 | graine 2 | score retour 38 | fourmis 102 | 0.501 s
+p = 0.50 | graine 2 | score retour 37 | fourmis 102 | 0.503 s
+p = 0.75 | graine 2 | score retour 37 | fourmis 97 | 0.502 s
+p = 0.75 | graine 3 | score retour 40 | fourmis 94 | 0.504 s
+p = 1.00 | graine 3 | score retour 40 | fourmis 101 | 0.503 s
+p = 0.00 | graine 3 | score retour 32 | fourmis 100 | 0.503 s
+p = 0.25 | graine 3 | score retour 38 | fourmis 103 | 0.502 s
+p = 0.50 | graine 3 | score retour 40 | fourmis 85 | 0.503 s
+p = 0.50 | graine 4 | score retour 40 | fourmis 88 | 0.500 s
+p = 0.75 | graine 4 | score retour 40 | fourmis 86 | 0.503 s
+p = 1.00 | graine 4 | score retour 39 | fourmis 105 | 0.503 s
+p = 0.00 | graine 4 | score retour 32 | fourmis 102 | 0.501 s
+p = 0.25 | graine 4 | score retour 32 | fourmis 104 | 0.500 s
+p = 0.25 | graine 5 | score retour 32 | fourmis 104 | 0.502 s
+p = 0.50 | graine 5 | score retour 40 | fourmis 104 | 0.500 s
+p = 0.75 | graine 5 | score retour 40 | fourmis 105 | 0.501 s
+p = 1.00 | graine 5 | score retour 40 | fourmis 96 | 0.501 s
+p = 0.00 | graine 5 | score retour 32 | fourmis 97 | 0.501 s
+
+Résumé de pb_2000rnd0100.dat (référence observée : 40)
+p = 0.00 | moyenne 32.00 | min 32 | max 32 | rang max 5.0 | référence 0/5 | écart 20.000 % | fourmis moy. 99.4
+p = 0.25 | moyenne 36.00 | min 32 | max 40 | rang max 2.5 | référence 1/5 | écart 10.000 % | fourmis moy. 101.6
+p = 0.50 | moyenne 39.40 | min 37 | max 40 | rang max 2.5 | référence 4/5 | écart 1.500 % | fourmis moy. 95.0
+p = 0.75 | moyenne 39.40 | min 37 | max 40 | rang max 2.5 | référence 4/5 | écart 1.500 % | fourmis moy. 94.0
+p = 1.00 | moyenne 39.80 | min 39 | max 40 | rang max 2.5 | référence 4/5 | écart 0.500 % | fourmis moy. 98.8
+
+=== pb_2000rnd0800.dat ===
+p = 0.00 | graine 1 | score retour 119 | fourmis 234 | 0.500 s
+p = 0.25 | graine 1 | score retour 122 | fourmis 233 | 0.500 s
+p = 0.50 | graine 1 | score retour 122 | fourmis 239 | 0.500 s
+p = 0.75 | graine 1 | score retour 119 | fourmis 243 | 0.501 s
+p = 1.00 | graine 1 | score retour 119 | fourmis 251 | 0.501 s
+p = 1.00 | graine 2 | score retour 119 | fourmis 254 | 0.501 s
+p = 0.00 | graine 2 | score retour 119 | fourmis 231 | 0.501 s
+p = 0.25 | graine 2 | score retour 124 | fourmis 240 | 0.501 s
+p = 0.50 | graine 2 | score retour 122 | fourmis 219 | 0.502 s
+p = 0.75 | graine 2 | score retour 119 | fourmis 215 | 0.500 s
+p = 0.75 | graine 3 | score retour 119 | fourmis 241 | 0.501 s
+p = 1.00 | graine 3 | score retour 119 | fourmis 249 | 0.501 s
+p = 0.00 | graine 3 | score retour 119 | fourmis 231 | 0.501 s
+p = 0.25 | graine 3 | score retour 124 | fourmis 238 | 0.501 s
+p = 0.50 | graine 3 | score retour 124 | fourmis 240 | 0.500 s
+p = 0.50 | graine 4 | score retour 122 | fourmis 243 | 0.500 s
+p = 0.75 | graine 4 | score retour 123 | fourmis 244 | 0.501 s
+p = 1.00 | graine 4 | score retour 119 | fourmis 240 | 0.501 s
+p = 0.00 | graine 4 | score retour 119 | fourmis 237 | 0.501 s
+p = 0.25 | graine 4 | score retour 121 | fourmis 189 | 0.501 s
+p = 0.25 | graine 5 | score retour 124 | fourmis 240 | 0.500 s
+p = 0.50 | graine 5 | score retour 123 | fourmis 237 | 0.501 s
+p = 0.75 | graine 5 | score retour 119 | fourmis 242 | 0.501 s
+p = 1.00 | graine 5 | score retour 119 | fourmis 251 | 0.501 s
+p = 0.00 | graine 5 | score retour 119 | fourmis 234 | 0.500 s
+
+Résumé de pb_2000rnd0800.dat (référence observée : 124)
+p = 0.00 | moyenne 119.00 | min 119 | max 119 | rang max 4.5 | référence 0/5 | écart 4.032 % | fourmis moy. 233.4
+p = 0.25 | moyenne 123.00 | min 121 | max 124 | rang max 1.5 | référence 3/5 | écart 0.806 % | fourmis moy. 228.0
+p = 0.50 | moyenne 122.60 | min 122 | max 124 | rang max 1.5 | référence 1/5 | écart 1.129 % | fourmis moy. 235.6
+p = 0.75 | moyenne 119.80 | min 119 | max 123 | rang max 3.0 | référence 0/5 | écart 3.387 % | fourmis moy. 237.0
+p = 1.00 | moyenne 119.00 | min 119 | max 119 | rang max 4.5 | référence 0/5 | écart 4.032 % | fourmis moy. 249.0
+
+=== Classement par écart moyen : plus petit = meilleur ===
+p = 0.75 | écart moyen : 3.354 %
+p = 1.00 | écart moyen : 4.276 %
+p = 0.50 | écart moyen : 4.358 %
+p = 0.25 | écart moyen : 6.645 %
+p = 0.00 | écart moyen : 11.997 %
+
+=== Classement par somme des rangs sur les scores maximaux ===
+Place 1.0 | p = 0.75 | rang total 9.5 | écart moyen 3.354 %
+Place 2.0 | p = 0.25 | rang total 12.0 | écart moyen 6.645 %
+Place 3.0 | p = 0.50 | rang total 14.0 | écart moyen 4.358 %
+Place 4.0 | p = 1.00 | rang total 15.0 | écart moyen 4.276 %
+Place 5.0 | p = 0.00 | rang total 24.5 | écart moyen 11.997 %
+
+Résultats : C:\Users\ngome\OneDrive - Université de La Rochelle\Documents\cours\M1\metaheuristique\TP noah\EI\resultats_p_roulette_lot8_0p5s

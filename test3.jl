@@ -46,7 +46,7 @@ function lancer_grasp(C, conflits)
 end
 
 function lancer_aco(C, conflits, graine)
-    # L'initialisation du générateur est hors chronomètre.
+    #initialisation du geneerateur est hors chronomètre
     rng = MersenneTwister(graine)
 
     debut = time_ns()
@@ -91,39 +91,48 @@ function ecrire_csv(fichier, lignes)
     end
 end
 
-function main()
+function main(rapport::IO)
+    # un seul message formater
+    function afficher(texte)
+        print(stdout, texte)
+        print(rapport, texte)
+        flush(rapport)
+    end
+    ligne(args...) = afficher(string(args..., '\n'))
+    formater(fmt, args...) = afficher(Printf.format(Printf.Format(fmt), args...))
+
     noms = isempty(ARGS) ? INSTANCES : ARGS
     chemins = unique(trouver_instance.(noms))
 
-    # Ce générateur sert uniquement à tirer les graines des essais ACO.
+    # le générateur sert uniquement à tirer les graines des essais ACO
     rng_graines_aco = RandomDevice()
     graines_utilisees = Set{Int}()
 
     essais = NamedTuple[]
     resumes = NamedTuple[]
 
-    @printf("Budget nominal : %.2f s par méthode et par essai\n", BUDGET)
-    @printf("GRASP séquentiel + VND : alpha = %.2f | pas de graine imposée\n",
+    formater("Budget nominal : %.2f s par méthode et par essai\n", BUDGET)
+    formater("GRASP séquentiel + VND : alpha = %.2f | pas de graine imposée\n",
             ALPHA_GRASP)
-    @printf("ACO + VND : p_roulette = %.2f | lot = %d | graines tirées au hasard\n",
+    formater("ACO + VND : p_roulette = %.2f | lot = %d | graines tirées au hasard\n",
             P_ROULETTE_ACO, LOT_ACO)
-    println("Répétitions par méthode et par instance : ", NB_ESSAIS)
+    ligne("Répétitions par méthode et par instance : ", NB_ESSAIS)
 
     for chemin in chemins
         nom = basename(chemin)
         C, A = loadSPP(chemin)
         conflits = trouverConflits(A)
 
-        println("\n=== $nom ===")
+        ligne("\n=== $nom ===")
 
-        # Échauffement hors résultats. La graine 0 n'est jamais mesurée.
+        # echaufement  graine 0 n'est jamais mesurée
         lancer_grasp(C, conflits)
         lancer_aco(C, conflits, 0)
 
         lignes = NamedTuple[]
 
         for repetition in 1:NB_ESSAIS
-            # Ordre alterné, pas tiré au hasard. Aucun calcul distribué.
+            
             ordre = isodd(repetition) ? METHODES : reverse(METHODES)
 
             for methode in ordre
@@ -146,7 +155,7 @@ function main()
                 ))
 
                 texte_graine = ismissing(graine) ? "-" : string(graine)
-                @printf(
+                formater(
                     "essai %2d | %-5s | graine ACO %10s | score %s | %.4f s\n",
                     repetition, string(methode), texte_graine,
                     string(mesure.score), mesure.temps_s,
@@ -163,7 +172,7 @@ function main()
             )))
         end
 
-        println("\nRésumé de $nom — référence observée : $reference")
+        ligne("\nRésumé de $nom — référence observée : $reference")
 
         for methode in METHODES
             groupe = filter(e -> e.methode == methode, lignes)
@@ -187,7 +196,7 @@ function main()
             )
             push!(resumes, resume)
 
-            @printf(
+            formater(
                 "%-5s | moyenne %.2f | médiane %.2f | min %s | max %s | réf. %d/%d | écart %.3f %% | temps moyen %.4f s | max %.4f s\n",
                 string(methode), resume.score_moyen, resume.score_median,
                 string(resume.score_min), string(resume.score_max),
@@ -216,9 +225,9 @@ function main()
     ]
     sort!(bilan; by = r -> r.ecart_moyen_pct)
 
-    println("\n=== Bilan global — même poids pour chaque instance ===")
+    ligne("\n=== Bilan global — même poids pour chaque instance ===")
     for r in bilan
-        @printf(
+        formater(
             "%-5s | écart moyen %.3f %% | temps moyen %.4f s | référence atteinte sur %d/%d instances\n",
             string(r.methode), r.ecart_moyen_pct, r.temps_moyen_s,
             r.nb_instances_avec_reference, r.nb_instances,
@@ -227,14 +236,17 @@ function main()
 
     racine = joinpath(@__DIR__, "resultats_test3_0p5s")
     mkpath(racine)
-    # Un nouveau dossier pour ne pas écraser les graines d'une campagne passée.
+    
     dossier = mktempdir(racine; prefix = "campagne_", cleanup = false)
 
     ecrire_csv(joinpath(dossier, "essais.csv"), essais)
     ecrire_csv(joinpath(dossier, "resume_instances.csv"), resumes)
     ecrire_csv(joinpath(dossier, "bilan_global.csv"), bilan)
 
-    println("\nRésultats : ", dossier)
+    ligne("\nRésultats : ", dossier)
 end
 
-main()
+
+open(joinpath(@__DIR__, "expérience_3.txt"), "w") do rapport
+    main(rapport)
+end

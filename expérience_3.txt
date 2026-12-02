@@ -1,0 +1,240 @@
+Budget nominal : 0.50 s par méthode et par essai
+GRASP séquentiel + VND : alpha = 0.80 | pas de graine imposée
+ACO + VND : p_roulette = 0.75 | lot = 32 | graines tirées au hasard
+Répétitions par méthode et par instance : 20
+
+=== pb_500rnd0100.dat ===
+essai  1 | GRASP | graine ACO          - | score 319 | 0.5000 s
+essai  1 | ACO   | graine ACO  943435835 | score 318 | 0.5002 s
+essai  2 | ACO   | graine ACO  730120357 | score 319 | 0.5001 s
+essai  2 | GRASP | graine ACO          - | score 319 | 0.5004 s
+essai  3 | GRASP | graine ACO          - | score 319 | 0.5002 s
+essai  3 | ACO   | graine ACO  206179158 | score 315 | 0.5001 s
+essai  4 | ACO   | graine ACO  220067482 | score 318 | 0.5003 s
+essai  4 | GRASP | graine ACO          - | score 318 | 0.5002 s
+essai  5 | GRASP | graine ACO          - | score 319 | 0.5005 s
+essai  5 | ACO   | graine ACO  154561458 | score 320 | 0.5002 s
+essai  6 | ACO   | graine ACO  825754498 | score 322 | 0.5003 s
+essai  6 | GRASP | graine ACO          - | score 318 | 0.5070 s
+essai  7 | GRASP | graine ACO          - | score 319 | 0.5002 s
+essai  7 | ACO   | graine ACO  184730028 | score 318 | 0.5002 s
+essai  8 | ACO   | graine ACO  388871829 | score 322 | 0.5002 s
+essai  8 | GRASP | graine ACO          - | score 319 | 0.5002 s
+essai  9 | GRASP | graine ACO          - | score 319 | 0.5002 s
+essai  9 | ACO   | graine ACO  844611922 | score 318 | 0.5001 s
+essai 10 | ACO   | graine ACO  854142212 | score 315 | 0.5002 s
+essai 10 | GRASP | graine ACO          - | score 319 | 0.5004 s
+essai 11 | GRASP | graine ACO          - | score 318 | 0.5005 s
+essai 11 | ACO   | graine ACO  768737247 | score 306 | 0.5000 s
+essai 12 | ACO   | graine ACO   30477985 | score 308 | 0.5002 s
+essai 12 | GRASP | graine ACO          - | score 319 | 0.5001 s
+essai 13 | GRASP | graine ACO          - | score 319 | 0.5002 s
+essai 13 | ACO   | graine ACO  367206927 | score 322 | 0.5002 s
+essai 14 | ACO   | graine ACO  946415609 | score 318 | 0.5000 s
+essai 14 | GRASP | graine ACO          - | score 319 | 0.5002 s
+essai 15 | GRASP | graine ACO          - | score 319 | 0.5000 s
+essai 15 | ACO   | graine ACO  612794782 | score 307 | 0.5003 s
+essai 16 | ACO   | graine ACO  307958227 | score 319 | 0.5004 s
+essai 16 | GRASP | graine ACO          - | score 318 | 0.5001 s
+essai 17 | GRASP | graine ACO          - | score 319 | 0.5003 s
+essai 17 | ACO   | graine ACO  551336428 | score 309 | 0.5001 s
+essai 18 | ACO   | graine ACO  264500547 | score 318 | 0.5002 s
+essai 18 | GRASP | graine ACO          - | score 319 | 0.5005 s
+essai 19 | GRASP | graine ACO          - | score 322 | 0.5005 s
+essai 19 | ACO   | graine ACO  707433726 | score 322 | 0.5002 s
+essai 20 | ACO   | graine ACO  212534261 | score 312 | 0.5003 s
+essai 20 | GRASP | graine ACO          - | score 319 | 0.5002 s
+
+Résumé de pb_500rnd0100.dat — référence observée : 322
+GRASP | moyenne 318.95 | médiane 319.00 | min 318 | max 322 | réf. 1/20 | écart 0.947 % | temps moyen 0.5006 s | max 0.5070 s
+ACO   | moyenne 316.30 | médiane 318.00 | min 306 | max 322 | réf. 4/20 | écart 1.770 % | temps moyen 0.5002 s | max 0.5004 s
+
+=== pb_1000rnd0100.dat ===
+essai  1 | GRASP | graine ACO          - | score 67 | 0.5023 s
+essai  1 | ACO   | graine ACO  368081842 | score 67 | 0.5008 s
+essai  2 | ACO   | graine ACO  615154690 | score 67 | 0.5007 s
+essai  2 | GRASP | graine ACO          - | score 59 | 0.5040 s
+essai  3 | GRASP | graine ACO          - | score 67 | 0.5032 s
+essai  3 | ACO   | graine ACO  510294561 | score 59 | 0.5003 s
+essai  4 | ACO   | graine ACO  979778010 | score 59 | 0.5001 s
+essai  4 | GRASP | graine ACO          - | score 59 | 0.5055 s
+essai  5 | GRASP | graine ACO          - | score 67 | 0.5018 s
+essai  5 | ACO   | graine ACO   13742297 | score 57 | 0.5014 s
+essai  6 | ACO   | graine ACO  106291072 | score 67 | 0.5001 s
+essai  6 | GRASP | graine ACO          - | score 67 | 0.5019 s
+essai  7 | GRASP | graine ACO          - | score 67 | 0.5004 s
+essai  7 | ACO   | graine ACO  502902077 | score 59 | 0.5007 s
+essai  8 | ACO   | graine ACO   66697643 | score 67 | 0.5006 s
+essai  8 | GRASP | graine ACO          - | score 59 | 0.5013 s
+essai  9 | GRASP | graine ACO          - | score 67 | 0.5069 s
+essai  9 | ACO   | graine ACO  816122266 | score 55 | 0.5009 s
+essai 10 | ACO   | graine ACO   83188562 | score 59 | 0.5001 s
+essai 10 | GRASP | graine ACO          - | score 67 | 0.5019 s
+essai 11 | GRASP | graine ACO          - | score 67 | 0.5045 s
+essai 11 | ACO   | graine ACO  551896238 | score 55 | 0.5009 s
+essai 12 | ACO   | graine ACO  742454663 | score 57 | 0.5009 s
+essai 12 | GRASP | graine ACO          - | score 67 | 0.5012 s
+essai 13 | GRASP | graine ACO          - | score 67 | 0.5031 s
+essai 13 | ACO   | graine ACO  889405961 | score 67 | 0.5010 s
+essai 14 | ACO   | graine ACO  859278842 | score 67 | 0.5010 s
+essai 14 | GRASP | graine ACO          - | score 67 | 0.5052 s
+essai 15 | GRASP | graine ACO          - | score 59 | 0.5024 s
+essai 15 | ACO   | graine ACO  370346324 | score 67 | 0.5004 s
+essai 16 | ACO   | graine ACO  460095030 | score 67 | 0.5001 s
+essai 16 | GRASP | graine ACO          - | score 67 | 0.5021 s
+essai 17 | GRASP | graine ACO          - | score 67 | 0.5012 s
+essai 17 | ACO   | graine ACO  768917254 | score 57 | 0.5006 s
+essai 18 | ACO   | graine ACO    9291175 | score 54 | 0.5009 s
+essai 18 | GRASP | graine ACO          - | score 59 | 0.5028 s
+essai 19 | GRASP | graine ACO          - | score 59 | 0.5044 s
+essai 19 | ACO   | graine ACO  997728237 | score 67 | 0.5016 s
+essai 20 | ACO   | graine ACO  847296395 | score 67 | 0.5006 s
+essai 20 | GRASP | graine ACO          - | score 67 | 0.5040 s
+
+Résumé de pb_1000rnd0100.dat — référence observée : 67
+GRASP | moyenne 64.60 | médiane 67.00 | min 59 | max 67 | réf. 14/20 | écart 3.582 % | temps moyen 0.5030 s | max 0.5069 s
+ACO   | moyenne 62.05 | médiane 63.00 | min 54 | max 67 | réf. 10/20 | écart 7.388 % | temps moyen 0.5007 s | max 0.5016 s
+
+=== pb_1000rnd0800.dat ===
+essai  1 | GRASP | graine ACO          - | score 168 | 0.5012 s
+essai  1 | ACO   | graine ACO  197025943 | score 168 | 0.5004 s
+essai  2 | ACO   | graine ACO   25023547 | score 168 | 0.5005 s
+essai  2 | GRASP | graine ACO          - | score 168 | 0.5054 s
+essai  3 | GRASP | graine ACO          - | score 168 | 0.5005 s
+essai  3 | ACO   | graine ACO  980077539 | score 170 | 0.5001 s
+essai  4 | ACO   | graine ACO  437206778 | score 169 | 0.5001 s
+essai  4 | GRASP | graine ACO          - | score 168 | 0.5052 s
+essai  5 | GRASP | graine ACO          - | score 169 | 0.5026 s
+essai  5 | ACO   | graine ACO  148442822 | score 167 | 0.5000 s
+essai  6 | ACO   | graine ACO  616330689 | score 171 | 0.5000 s
+essai  6 | GRASP | graine ACO          - | score 169 | 0.5020 s
+essai  7 | GRASP | graine ACO          - | score 169 | 0.5069 s
+essai  7 | ACO   | graine ACO  160114561 | score 169 | 0.5003 s
+essai  8 | ACO   | graine ACO  185421328 | score 169 | 0.5001 s
+essai  8 | GRASP | graine ACO          - | score 168 | 0.5057 s
+essai  9 | GRASP | graine ACO          - | score 169 | 0.5058 s
+essai  9 | ACO   | graine ACO  495991121 | score 167 | 0.5001 s
+essai 10 | ACO   | graine ACO  761810194 | score 168 | 0.5004 s
+essai 10 | GRASP | graine ACO          - | score 168 | 0.5042 s
+essai 11 | GRASP | graine ACO          - | score 168 | 0.5043 s
+essai 11 | ACO   | graine ACO  932983506 | score 168 | 0.5002 s
+essai 12 | ACO   | graine ACO  171534033 | score 169 | 0.5005 s
+essai 12 | GRASP | graine ACO          - | score 167 | 0.5048 s
+essai 13 | GRASP | graine ACO          - | score 168 | 0.5027 s
+essai 13 | ACO   | graine ACO  126394574 | score 168 | 0.5003 s
+essai 14 | ACO   | graine ACO  490696281 | score 168 | 0.5004 s
+essai 14 | GRASP | graine ACO          - | score 168 | 0.5037 s
+essai 15 | GRASP | graine ACO          - | score 167 | 0.5056 s
+essai 15 | ACO   | graine ACO  651721506 | score 169 | 0.5001 s
+essai 16 | ACO   | graine ACO  761516320 | score 167 | 0.5004 s
+essai 16 | GRASP | graine ACO          - | score 167 | 0.5033 s
+essai 17 | GRASP | graine ACO          - | score 168 | 0.5050 s
+essai 17 | ACO   | graine ACO  989293387 | score 166 | 0.5004 s
+essai 18 | ACO   | graine ACO  165971469 | score 169 | 0.5001 s
+essai 18 | GRASP | graine ACO          - | score 168 | 0.5078 s
+essai 19 | GRASP | graine ACO          - | score 167 | 0.5005 s
+essai 19 | ACO   | graine ACO  770206026 | score 169 | 0.5007 s
+essai 20 | ACO   | graine ACO  579224215 | score 168 | 0.5003 s
+essai 20 | GRASP | graine ACO          - | score 168 | 0.5033 s
+
+Résumé de pb_1000rnd0800.dat — référence observée : 171
+GRASP | moyenne 168.00 | médiane 168.00 | min 167 | max 169 | réf. 0/20 | écart 1.754 % | temps moyen 0.5040 s | max 0.5078 s
+ACO   | moyenne 168.35 | médiane 168.00 | min 166 | max 171 | réf. 1/20 | écart 1.550 % | temps moyen 0.5003 s | max 0.5007 s
+
+=== pb_2000rnd0100.dat ===
+essai  1 | GRASP | graine ACO          - | score 40 | 0.5102 s
+essai  1 | ACO   | graine ACO  287330731 | score 40 | 0.5059 s
+essai  2 | ACO   | graine ACO  881896290 | score 33 | 0.5034 s
+essai  2 | GRASP | graine ACO          - | score 40 | 0.5033 s
+essai  3 | GRASP | graine ACO          - | score 40 | 0.5022 s
+essai  3 | ACO   | graine ACO  131219116 | score 39 | 0.5005 s
+essai  4 | ACO   | graine ACO  147840992 | score 40 | 0.5017 s
+essai  4 | GRASP | graine ACO          - | score 40 | 0.5044 s
+essai  5 | GRASP | graine ACO          - | score 40 | 0.5217 s
+essai  5 | ACO   | graine ACO  391008142 | score 38 | 0.5022 s
+essai  6 | ACO   | graine ACO  141784325 | score 37 | 0.5021 s
+essai  6 | GRASP | graine ACO          - | score 40 | 0.5144 s
+essai  7 | GRASP | graine ACO          - | score 40 | 0.5221 s
+essai  7 | ACO   | graine ACO  977343601 | score 40 | 0.5019 s
+essai  8 | ACO   | graine ACO  764336218 | score 39 | 0.5026 s
+essai  8 | GRASP | graine ACO          - | score 40 | 0.5081 s
+essai  9 | GRASP | graine ACO          - | score 40 | 0.5039 s
+essai  9 | ACO   | graine ACO  593318456 | score 40 | 0.5006 s
+essai 10 | ACO   | graine ACO  773887848 | score 40 | 0.5021 s
+essai 10 | GRASP | graine ACO          - | score 40 | 0.5098 s
+essai 11 | GRASP | graine ACO          - | score 40 | 0.5109 s
+essai 11 | ACO   | graine ACO  548361294 | score 38 | 0.5026 s
+essai 12 | ACO   | graine ACO    9573396 | score 37 | 0.5025 s
+essai 12 | GRASP | graine ACO          - | score 40 | 0.5042 s
+essai 13 | GRASP | graine ACO          - | score 40 | 0.5015 s
+essai 13 | ACO   | graine ACO  631987730 | score 40 | 0.5017 s
+essai 14 | ACO   | graine ACO  486063473 | score 40 | 0.5019 s
+essai 14 | GRASP | graine ACO          - | score 40 | 0.5141 s
+essai 15 | GRASP | graine ACO          - | score 40 | 0.5126 s
+essai 15 | ACO   | graine ACO  810377121 | score 38 | 0.5016 s
+essai 16 | ACO   | graine ACO  302544759 | score 38 | 0.5005 s
+essai 16 | GRASP | graine ACO          - | score 40 | 0.5035 s
+essai 17 | GRASP | graine ACO          - | score 40 | 0.5102 s
+essai 17 | ACO   | graine ACO  986883810 | score 39 | 0.5004 s
+essai 18 | ACO   | graine ACO  800572612 | score 39 | 0.5019 s
+essai 18 | GRASP | graine ACO          - | score 40 | 0.5073 s
+essai 19 | GRASP | graine ACO          - | score 40 | 0.5224 s
+essai 19 | ACO   | graine ACO  739189179 | score 38 | 0.5007 s
+essai 20 | ACO   | graine ACO  497137451 | score 39 | 0.5030 s
+essai 20 | GRASP | graine ACO          - | score 40 | 0.5244 s
+
+Résumé de pb_2000rnd0100.dat — référence observée : 40
+GRASP | moyenne 40.00 | médiane 40.00 | min 40 | max 40 | réf. 20/20 | écart 0.000 % | temps moyen 0.5106 s | max 0.5244 s
+ACO   | moyenne 38.60 | médiane 39.00 | min 33 | max 40 | réf. 7/20 | écart 3.500 % | temps moyen 0.5020 s | max 0.5059 s
+
+=== pb_2000rnd0800.dat ===
+essai  1 | GRASP | graine ACO          - | score 124 | 0.5158 s
+essai  1 | ACO   | graine ACO  219578221 | score 123 | 0.5012 s
+essai  2 | ACO   | graine ACO  811652063 | score 121 | 0.5009 s
+essai  2 | GRASP | graine ACO          - | score 124 | 0.5163 s
+essai  3 | GRASP | graine ACO          - | score 124 | 0.5065 s
+essai  3 | ACO   | graine ACO  122077305 | score 120 | 0.5019 s
+essai  4 | ACO   | graine ACO  582574308 | score 122 | 0.5018 s
+essai  4 | GRASP | graine ACO          - | score 124 | 0.5188 s
+essai  5 | GRASP | graine ACO          - | score 125 | 0.5130 s
+essai  5 | ACO   | graine ACO  480616601 | score 121 | 0.5010 s
+essai  6 | ACO   | graine ACO  726401274 | score 122 | 0.5015 s
+essai  6 | GRASP | graine ACO          - | score 125 | 0.5046 s
+essai  7 | GRASP | graine ACO          - | score 125 | 0.5247 s
+essai  7 | ACO   | graine ACO  412085856 | score 124 | 0.5016 s
+essai  8 | ACO   | graine ACO  264705203 | score 122 | 0.5001 s
+essai  8 | GRASP | graine ACO          - | score 124 | 0.5063 s
+essai  9 | GRASP | graine ACO          - | score 124 | 0.5046 s
+essai  9 | ACO   | graine ACO  646218855 | score 123 | 0.5006 s
+essai 10 | ACO   | graine ACO  840994144 | score 122 | 0.5001 s
+essai 10 | GRASP | graine ACO          - | score 125 | 0.5209 s
+essai 11 | GRASP | graine ACO          - | score 124 | 0.5120 s
+essai 11 | ACO   | graine ACO  829783378 | score 123 | 0.5015 s
+essai 12 | ACO   | graine ACO   70319244 | score 122 | 0.5011 s
+essai 12 | GRASP | graine ACO          - | score 122 | 0.5166 s
+essai 13 | GRASP | graine ACO          - | score 124 | 0.5128 s
+essai 13 | ACO   | graine ACO  512883893 | score 122 | 0.5010 s
+essai 14 | ACO   | graine ACO  517132917 | score 121 | 0.5018 s
+essai 14 | GRASP | graine ACO          - | score 124 | 0.5157 s
+essai 15 | GRASP | graine ACO          - | score 124 | 0.5153 s
+essai 15 | ACO   | graine ACO  744071871 | score 125 | 0.5014 s
+essai 16 | ACO   | graine ACO  810355285 | score 120 | 0.5004 s
+essai 16 | GRASP | graine ACO          - | score 124 | 0.5096 s
+essai 17 | GRASP | graine ACO          - | score 123 | 0.5008 s
+essai 17 | ACO   | graine ACO  878006143 | score 124 | 0.5003 s
+essai 18 | ACO   | graine ACO  605420569 | score 121 | 0.5005 s
+essai 18 | GRASP | graine ACO          - | score 124 | 0.5161 s
+essai 19 | GRASP | graine ACO          - | score 125 | 0.5091 s
+essai 19 | ACO   | graine ACO  157434069 | score 120 | 0.5004 s
+essai 20 | ACO   | graine ACO  880098229 | score 124 | 0.5008 s
+essai 20 | GRASP | graine ACO          - | score 125 | 0.5178 s
+
+Résumé de pb_2000rnd0800.dat — référence observée : 125
+GRASP | moyenne 124.15 | médiane 124.00 | min 122 | max 125 | réf. 6/20 | écart 0.680 % | temps moyen 0.5129 s | max 0.5247 s
+ACO   | moyenne 122.10 | médiane 122.00 | min 120 | max 125 | réf. 1/20 | écart 2.320 % | temps moyen 0.5010 s | max 0.5019 s
+
+=== Bilan global — même poids pour chaque instance ===
+GRASP | écart moyen 1.393 % | temps moyen 0.5062 s | référence atteinte sur 4/5 instances
+ACO   | écart moyen 3.306 % | temps moyen 0.5008 s | référence atteinte sur 5/5 instances
+
+Résultats : C:\Users\ngome\OneDrive - Université de La Rochelle\Documents\cours\M1\metaheuristique\TP noah\EI\resultats_test3_0p5s\campagne_nx8oFq

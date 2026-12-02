@@ -60,8 +60,8 @@ function ecart_relatif(score, reference)
     return reference == 0 ? 0.0 : 100 * (reference - score) / reference
 end
 
-# Le meilleur score reçoit la première place. En cas d'égalité,
-# chacun reçoit la moyenne des places occupées par le groupe.
+# meilleur score reçoit la premiere place en  egalalite
+
 function rangs_decroissants(scores)
     ordre = sortperm(scores; rev=true)
     rangs = zeros(Float64, length(scores))
@@ -85,7 +85,16 @@ function rangs_decroissants(scores)
     return rangs
 end
 
-function main()
+function main(rapport::IO)
+    # un seul message formaté
+    function afficher(texte)
+        print(stdout, texte)
+        print(rapport, texte)
+        flush(rapport)
+    end
+    ligne(args...) = afficher(string(args..., '\n'))
+    formater(fmt, args...) = afficher(Printf.format(Printf.Format(fmt), args...))
+
     taille = isempty(ARGS) ? TAILLE_DEFAUT : parse(Int, ARGS[1])
     taille > 0 || error("Le nombre de fourmis par lot doit être positif.")
 
@@ -95,24 +104,24 @@ function main()
     essais = NamedTuple[]
     resumes = NamedTuple[]
 
-    @printf("Lot : %d | Budget : %.1f s | Graines : %s\n",
+    formater("Lot : %d | Budget : %.1f s | Graines : %s\n",
         taille, BUDGET, string(GRAINES))
-    println("Probabilités testées : ", PROBABILITES)
+    ligne("Probabilités testées : ", PROBABILITES)
 
     for chemin in chemins
         nom = basename(chemin)
         C, A = loadSPP(chemin)
         conflits = trouverConflits(A)
 
-        println("\n=== $nom ===")
+        ligne("\n=== $nom ===")
 
-        # Échauffement hors résultats.
+        # echauffement 
         lancer_aco(C, conflits, 0.50, taille, 0, BUDGET)
 
         essais_instance = NamedTuple[]
 
         for (i, graine) in enumerate(GRAINES)
-            # Avec cinq graines, chaque p passe une fois à chaque position.
+            # 5 graines chaque p passe une fois à chaque position
             ordre = circshift(collect(PROBABILITES), i - 1)
 
             for p in ordre
@@ -128,14 +137,14 @@ function main()
                     temps = r.tempsSecondes,
                 ))
 
-                @printf(
+                formater(
                     "p = %.2f | graine %d | score retour %s | fourmis %d | %.3f s\n",
                     p, graine, string(r.z), r.nbFourmis, r.tempsSecondes
                 )
             end
         end
 
-        # Meilleur score observé pour cette instance, pas un optimum certifié.
+        # Meilleur score observerpour cette instance, pas un optimum certifié.
         z_ref = maximum(e.z for e in essais_instance)
 
         for e in essais_instance
@@ -153,7 +162,7 @@ function main()
         maxima = [maximum(e.z for e in groupe) for groupe in groupes]
         rangs = rangs_decroissants(maxima)
 
-        println("\nRésumé de $nom (référence observée : $z_ref)")
+        ligne("\nRésumé de $nom (référence observée : $z_ref)")
 
         for (i, p) in enumerate(PROBABILITES)
             groupe = groupes[i]
@@ -178,7 +187,7 @@ function main()
                 fourmis_moyennes = fourmis_moyennes,
             ))
 
-            @printf(
+            formater(
                 "p = %.2f | moyenne %.2f | min %s | max %s | rang max %.1f | référence %d/%d | écart %.3f %% | fourmis moy. %.1f\n",
                 p, z_moyen, string(minimum(scores)), string(maxima[i]),
                 rangs[i], nb_atteintes, length(scores), ecart_moyen,
@@ -187,7 +196,7 @@ function main()
         end
     end
 
-    # Chaque instance compte autant dans les deux classements.
+    #chaque instance compte autant dans les deux classements
     bilan = [
         (
             p = p,
@@ -199,20 +208,20 @@ function main()
 
     classement_ecarts = sort(bilan; by = r -> r.ecart_moyen_pct)
 
-    println("\n=== Classement par écart moyen : plus petit = meilleur ===")
+    ligne("\n=== Classement par écart moyen : plus petit = meilleur ===")
     for r in classement_ecarts
-        @printf("p = %.2f | écart moyen : %.3f %%\n",
+        formater("p = %.2f | écart moyen : %.3f %%\n",
             r.p, r.ecart_moyen_pct)
     end
 
     classement_rangs = sort(bilan; by = r -> r.rang_total)
 
-    # Inversion du signe : un total plus petit reçoit une meilleure place.
+    # inversion du signe  un total plus petit reçoit une meilleure place
     places = rangs_decroissants([-r.rang_total for r in classement_rangs])
 
-    println("\n=== Classement par somme des rangs sur les scores maximaux ===")
+    ligne("\n=== Classement par somme des rangs sur les scores maximaux ===")
     for (i, r) in enumerate(classement_rangs)
-        @printf(
+        formater(
             "Place %.1f | p = %.2f | rang total %.1f | écart moyen %.3f %%\n",
             places[i], r.p, r.rang_total, r.ecart_moyen_pct
         )
@@ -248,7 +257,10 @@ function main()
          for (i, r) in enumerate(classement_rangs)),
     )
 
-    println("\nRésultats : ", dossier)
+    ligne("\nRésultats : ", dossier)
 end
 
-main()
+#  remplace le compte rendu du test précédent
+open(joinpath(@__DIR__, "expérience_1.txt"), "w") do rapport
+    main(rapport)
+end

@@ -72,30 +72,39 @@ function ecrire_csv(fichier, lignes)
     end
 end
 
-function main()
+function main(rapport::IO)
+    
+    function afficher(texte)
+        print(stdout, texte)
+        print(rapport, texte)
+        flush(rapport)
+    end
+    ligne(args...) = afficher(string(args..., '\n'))
+    formater(fmt, args...) = afficher(Printf.format(Printf.Format(fmt), args...))
+
     noms = isempty(ARGS) ? INSTANCES : ARGS
     chemins = unique(trouver_instance.(noms))
 
     essais = NamedTuple[]
     resumes = NamedTuple[]
 
-    @printf("p_roulette : %.2f | Budget : %.2f s | Graines : %s\n",
+    formater("p_roulette : %.2f | Budget : %.2f s | Graines : %s\n",
         P_ROULETTE, BUDGET, string(GRAINES))
-    println("Tailles de lot : ", TAILLES_LOT)
+    ligne("Tailles de lot : ", TAILLES_LOT)
 
     for chemin in chemins
         nom = basename(chemin)
         C, A = loadSPP(chemin)
         conflits = trouverConflits(A)
 
-        println("\n=== $nom ===")
+        ligne("\n=== $nom ===")
 
-        # Échauffement hors résultats.
+        
         lancer_aco(C, conflits, 8, 0)
         essais_instance = NamedTuple[]
 
         for (i, graine) in enumerate(GRAINES)
-            # Chaque taille passe une fois à chaque position.
+            # chaque taille passe une fois à chaque position
             ordre = circshift(collect(TAILLES_LOT), i - 1)
 
             for taille in ordre
@@ -112,7 +121,7 @@ function main()
                     temps_s = r.tempsSecondes,
                 ))
 
-                @printf(
+                formater(
                     "lot %2d | graine %d | score %s | fourmis %d | lots complets %d | %.3f s\n",
                     taille, graine, string(r.z), r.nbFourmis,
                     r.nbFourmis ÷ taille, r.tempsSecondes
@@ -136,7 +145,7 @@ function main()
         maxima = [maximum(e.score_retour for e in g) for g in groupes]
         rangs = rangs_decroissants(maxima)
 
-        println("\nRésumé de $nom (référence observée : $reference)")
+        ligne("\nRésumé de $nom (référence observée : $reference)")
 
         for (i, taille) in enumerate(TAILLES_LOT)
             g = groupes[i]
@@ -157,7 +166,7 @@ function main()
             )
             push!(resumes, r)
 
-            @printf(
+            formater(
                 "lot %2d | moyenne %.2f | max %s | rang %.1f | référence %d/%d | écart %.3f %% | lots complets moy. %.1f\n",
                 taille, r.score_moyen, string(r.score_max), r.rang_max,
                 r.nb_atteintes_reference, length(scores),
@@ -177,13 +186,13 @@ function main()
         for taille in TAILLES_LOT
     ]
 
-    println("\n=== Classement par écart moyen ===")
+    ligne("\n=== Classement par écart moyen ===")
     for r in sort(bilan; by = r -> r.ecart_moyen_pct)
-        @printf("lot %2d | écart moyen %.3f %%\n",
+        formater("lot %2d | écart moyen %.3f %%\n",
             r.taille_lot, r.ecart_moyen_pct)
     end
 
-    println("\n=== Classement par somme des rangs sur les maxima ===")
+    ligne("\n=== Classement par somme des rangs sur les maxima ===")
     ordre_rangs = sort(bilan; by = r -> r.rang_total)
     places = rangs_decroissants([-r.rang_total for r in ordre_rangs])
     classement = [
@@ -191,7 +200,7 @@ function main()
     ]
 
     for r in classement
-        @printf("place %.1f | lot %2d | rang total %.1f | écart moyen %.3f %%\n",
+        formater("place %.1f | lot %2d | rang total %.1f | écart moyen %.3f %%\n",
             r.place, r.taille_lot, r.rang_total, r.ecart_moyen_pct)
     end
 
@@ -202,7 +211,10 @@ function main()
     ecrire_csv(joinpath(dossier, "resume.csv"), resumes)
     ecrire_csv(joinpath(dossier, "classement_rangs.csv"), classement)
 
-    println("\nRésultats : ", dossier)
+    ligne("\nRésultats : ", dossier)
 end
 
-main()
+#  remplace le compte rendu du test précédent
+open(joinpath(@__DIR__, "expérience_2.txt"), "w") do rapport
+    main(rapport)
+end

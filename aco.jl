@@ -113,11 +113,14 @@ function acoSPP(C, conflits;
     historique = [zbest]
     stagnation = 0
     nbFourmis = 0
+    nbLots = 0
+    nbVND = 0
     t = 0
 
     # à budget fixé le temps remplace la limite d'itérations
     while budgetSecondes === nothing ? t < iterations : ecoule() < budgetSecondes
         t += 1
+        nbLots += 1
         meilleurLot = nothing
         zLot = zbest
         zAvantLot = zbest
@@ -174,6 +177,7 @@ function acoSPP(C, conflits;
         if budgetSecondes === nothing || ecoule() < budgetSecondes
             xAmeliore = ameliorer(C, conflits, copy(meilleurLot))
             zAmeliore = dot(C, xAmeliore)
+            nbVND += 1
 
             if zAmeliore > zbest
                 xbest, zbest = xAmeliore, zAmeliore
@@ -191,6 +195,6 @@ function acoSPP(C, conflits;
         push!(historique, zbest)
     end
 
-    return (; x=xbest, z=zbest, historique, nbFourmis,
+    return (; x=xbest, z=zbest, historique, nbFourmis, nbLots, nbVND,
             tempsSecondes=ecoule())
 end

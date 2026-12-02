@@ -1,241 +1,42 @@
-Test 4 : combien d'exécutions complètes en une seconde ?
-Fenêtre : 1 seconde par méthode | Répétitions : 20
-Une exécution GRASP : 64 constructions + VND (alpha = 0.80).
-Une exécution ACO : un appel indépendant, 2 lots de 32 fourmis + VND (p_roulette = 0.75).
-L'initialisation interne du solveur est incluse ; un appel terminé après 1 s ne compte pas.
-Hors mesure : chargement, conflits, échauffement, écriture du rapport.
+Expérience 4 : débit de construction sur 1 seconde
+GRASP : une exécution = une construction + un VND (alpha = 0.8)
+ACO : une exécution = un lot complet de 32 fourmis + un VND sur sa meilleure solution
+ACO : p_roulette = 0.75
+Fenêtre : 1 seconde par méthode | Répétitions : 10
+Pour ACO, le compteur VND compte les appels complétés sur la meilleure fourmi du lot
+Hors mesure : chargement des données, échauffement et écriture du rapport
 
 Instance : pb_500rnd0100.dat
-Essai  1 | GRASP | 25 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  1 | ACO   | 42 exécution(s) complète(s) en 1 s | graine ACO 95204593
-Essai  2 | ACO   | 44 exécution(s) complète(s) en 1 s | graine ACO 77875090
-Essai  2 | GRASP | 22 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | ACO   | 41 exécution(s) complète(s) en 1 s | graine ACO 726253174
-Essai  4 | ACO   | 41 exécution(s) complète(s) en 1 s | graine ACO 760372405
-Essai  4 | GRASP | 20 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | GRASP | 22 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | ACO   | 37 exécution(s) complète(s) en 1 s | graine ACO 886086189
-Essai  6 | ACO   | 38 exécution(s) complète(s) en 1 s | graine ACO 634140556
-Essai  6 | GRASP | 22 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | GRASP | 23 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | ACO   | 41 exécution(s) complète(s) en 1 s | graine ACO 56537967
-Essai  8 | ACO   | 39 exécution(s) complète(s) en 1 s | graine ACO 966559700
-Essai  8 | GRASP | 23 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | GRASP | 24 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | ACO   | 39 exécution(s) complète(s) en 1 s | graine ACO 296505218
-Essai 10 | ACO   | 38 exécution(s) complète(s) en 1 s | graine ACO 102229334
-Essai 10 | GRASP | 23 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | ACO   | 39 exécution(s) complète(s) en 1 s | graine ACO 927130586
-Essai 12 | ACO   | 40 exécution(s) complète(s) en 1 s | graine ACO 245992843
-Essai 12 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | ACO   | 39 exécution(s) complète(s) en 1 s | graine ACO 206817189
-Essai 14 | ACO   | 40 exécution(s) complète(s) en 1 s | graine ACO 957526925
-Essai 14 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | ACO   | 37 exécution(s) complète(s) en 1 s | graine ACO 794889500
-Essai 16 | ACO   | 40 exécution(s) complète(s) en 1 s | graine ACO 386780031
-Essai 16 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | GRASP | 21 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | ACO   | 36 exécution(s) complète(s) en 1 s | graine ACO 892096690
-Essai 18 | ACO   | 37 exécution(s) complète(s) en 1 s | graine ACO 91483680
-Essai 18 | GRASP | 22 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | GRASP | 20 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | ACO   | 40 exécution(s) complète(s) en 1 s | graine ACO 190290938
-Essai 20 | ACO   | 42 exécution(s) complète(s) en 1 s | graine ACO 571209989
-Essai 20 | GRASP | 18 exécution(s) complète(s) en 1 s | graine ACO -
 Bilan de pb_500rnd0100.dat
-Méthode   fenêtres    min / s    moyenne / s    max / s
-GRASP           20         18          21.60         25
-ACO             20         36          39.50         44
+méthode |  répétitions |       exécutions/s min / moy / max |   constructions/fourmis moy. | VND/s moy.
+GRASP   |           10 |       1461 /  1618.80 /       1729 |                      1618.80 |  1618.80
+ACO     |           10 |         86 /    95.30 /        100 |                      3038.00 |    94.30
 
 Instance : pb_1000rnd0100.dat
-Essai  1 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  1 | ACO   | 9 exécution(s) complète(s) en 1 s | graine ACO 237627158
-Essai  2 | ACO   | 10 exécution(s) complète(s) en 1 s | graine ACO 764791597
-Essai  2 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | ACO   | 10 exécution(s) complète(s) en 1 s | graine ACO 414970041
-Essai  4 | ACO   | 8 exécution(s) complète(s) en 1 s | graine ACO 994140453
-Essai  4 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | ACO   | 8 exécution(s) complète(s) en 1 s | graine ACO 558400655
-Essai  6 | ACO   | 8 exécution(s) complète(s) en 1 s | graine ACO 963352067
-Essai  6 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | ACO   | 7 exécution(s) complète(s) en 1 s | graine ACO 608256963
-Essai  8 | ACO   | 7 exécution(s) complète(s) en 1 s | graine ACO 55186656
-Essai  8 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | ACO   | 12 exécution(s) complète(s) en 1 s | graine ACO 462976887
-Essai 10 | ACO   | 12 exécution(s) complète(s) en 1 s | graine ACO 762460820
-Essai 10 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | ACO   | 10 exécution(s) complète(s) en 1 s | graine ACO 395198617
-Essai 12 | ACO   | 10 exécution(s) complète(s) en 1 s | graine ACO 896207957
-Essai 12 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | ACO   | 12 exécution(s) complète(s) en 1 s | graine ACO 881884953
-Essai 14 | ACO   | 12 exécution(s) complète(s) en 1 s | graine ACO 7178990
-Essai 14 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | GRASP | 2 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | ACO   | 10 exécution(s) complète(s) en 1 s | graine ACO 78426848
-Essai 16 | ACO   | 10 exécution(s) complète(s) en 1 s | graine ACO 609653738
-Essai 16 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | ACO   | 11 exécution(s) complète(s) en 1 s | graine ACO 837836136
-Essai 18 | ACO   | 12 exécution(s) complète(s) en 1 s | graine ACO 370283883
-Essai 18 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | ACO   | 10 exécution(s) complète(s) en 1 s | graine ACO 606375642
-Essai 20 | ACO   | 11 exécution(s) complète(s) en 1 s | graine ACO 722960849
-Essai 20 | GRASP | 3 exécution(s) complète(s) en 1 s | graine ACO -
 Bilan de pb_1000rnd0100.dat
-Méthode   fenêtres    min / s    moyenne / s    max / s
-GRASP           20          2           2.50          3
-ACO             20          7           9.95         12
+méthode |  répétitions |       exécutions/s min / moy / max |   constructions/fourmis moy. | VND/s moy.
+GRASP   |           10 |        229 /   241.90 /        255 |                       241.90 |   241.90
+ACO     |           10 |         24 /    27.20 /         29 |                       855.50 |    26.30
 
 Instance : pb_1000rnd0800.dat
-Essai  1 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  1 | ACO   | 16 exécution(s) complète(s) en 1 s | graine ACO 343060474
-Essai  2 | ACO   | 19 exécution(s) complète(s) en 1 s | graine ACO 115620033
-Essai  2 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | ACO   | 16 exécution(s) complète(s) en 1 s | graine ACO 862212630
-Essai  4 | ACO   | 18 exécution(s) complète(s) en 1 s | graine ACO 704330025
-Essai  4 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | ACO   | 19 exécution(s) complète(s) en 1 s | graine ACO 614573910
-Essai  6 | ACO   | 16 exécution(s) complète(s) en 1 s | graine ACO 842505230
-Essai  6 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | ACO   | 15 exécution(s) complète(s) en 1 s | graine ACO 410005985
-Essai  8 | ACO   | 17 exécution(s) complète(s) en 1 s | graine ACO 324949633
-Essai  8 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | ACO   | 17 exécution(s) complète(s) en 1 s | graine ACO 658611186
-Essai 10 | ACO   | 18 exécution(s) complète(s) en 1 s | graine ACO 952803715
-Essai 10 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | ACO   | 19 exécution(s) complète(s) en 1 s | graine ACO 900570610
-Essai 12 | ACO   | 15 exécution(s) complète(s) en 1 s | graine ACO 180097141
-Essai 12 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | ACO   | 14 exécution(s) complète(s) en 1 s | graine ACO 248290965
-Essai 14 | ACO   | 16 exécution(s) complète(s) en 1 s | graine ACO 575995761
-Essai 14 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | ACO   | 17 exécution(s) complète(s) en 1 s | graine ACO 420308169
-Essai 16 | ACO   | 18 exécution(s) complète(s) en 1 s | graine ACO 706791497
-Essai 16 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | ACO   | 18 exécution(s) complète(s) en 1 s | graine ACO 345434851
-Essai 18 | ACO   | 18 exécution(s) complète(s) en 1 s | graine ACO 303383916
-Essai 18 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | ACO   | 18 exécution(s) complète(s) en 1 s | graine ACO 385608505
-Essai 20 | ACO   | 16 exécution(s) complète(s) en 1 s | graine ACO 320990426
-Essai 20 | GRASP | 1 exécution(s) complète(s) en 1 s | graine ACO -
 Bilan de pb_1000rnd0800.dat
-Méthode   fenêtres    min / s    moyenne / s    max / s
-GRASP           20          1           1.00          1
-ACO             20         14          17.00         19
+méthode |  répétitions |       exécutions/s min / moy / max |   constructions/fourmis moy. | VND/s moy.
+GRASP   |           10 |        121 /   126.30 /        133 |                       126.30 |   126.30
+ACO     |           10 |         44 /    47.30 /         49 |                      1497.00 |    46.30
 
 Instance : pb_2000rnd0100.dat
-Essai  1 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  1 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 602213863
-Essai  2 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 9319824
-Essai  2 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 758615480
-Essai  4 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 397337029
-Essai  4 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 692114799
-Essai  6 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 818884546
-Essai  6 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 467956310
-Essai  8 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 756882839
-Essai  8 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 540494653
-Essai 10 | ACO   | 2 exécution(s) complète(s) en 1 s | graine ACO 793988024
-Essai 10 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 366232159
-Essai 12 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 677996215
-Essai 12 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | ACO   | 2 exécution(s) complète(s) en 1 s | graine ACO 997367183
-Essai 14 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 20649031
-Essai 14 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 665762378
-Essai 16 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 102105982
-Essai 16 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 1906812
-Essai 18 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 416007149
-Essai 18 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 940255163
-Essai 20 | ACO   | 3 exécution(s) complète(s) en 1 s | graine ACO 39669784
-Essai 20 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
 Bilan de pb_2000rnd0100.dat
-Méthode   fenêtres    min / s    moyenne / s    max / s
-GRASP           20          0           0.00          0
-ACO             20          2           2.90          3
+méthode |  répétitions |       exécutions/s min / moy / max |   constructions/fourmis moy. | VND/s moy.
+GRASP   |           10 |         33 /    43.80 /         50 |                        43.80 |    43.80
+ACO     |           10 |          6 /     7.10 /          8 |                       212.70 |     6.20
 
 Instance : pb_2000rnd0800.dat
-Essai  1 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  1 | ACO   | 5 exécution(s) complète(s) en 1 s | graine ACO 705540265
-Essai  2 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 501397869
-Essai  2 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  3 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 240974478
-Essai  4 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 411101299
-Essai  4 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  5 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 533315225
-Essai  6 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 484114104
-Essai  6 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  7 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 979189095
-Essai  8 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 7134088
-Essai  8 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai  9 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 855730358
-Essai 10 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 340468791
-Essai 10 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 11 | ACO   | 7 exécution(s) complète(s) en 1 s | graine ACO 171087598
-Essai 12 | ACO   | 5 exécution(s) complète(s) en 1 s | graine ACO 90134054
-Essai 12 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 13 | ACO   | 7 exécution(s) complète(s) en 1 s | graine ACO 271882374
-Essai 14 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 98987900
-Essai 14 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 15 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 591651067
-Essai 16 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 264330831
-Essai 16 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 17 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 159918326
-Essai 18 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 669329347
-Essai 18 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
-Essai 19 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 4761809
-Essai 20 | ACO   | 6 exécution(s) complète(s) en 1 s | graine ACO 209977892
-Essai 20 | GRASP | 0 exécution(s) complète(s) en 1 s | graine ACO -
 Bilan de pb_2000rnd0800.dat
-Méthode   fenêtres    min / s    moyenne / s    max / s
-GRASP           20          0           0.00          0
-ACO             20          5           6.00          7
+méthode |  répétitions |       exécutions/s min / moy / max |   constructions/fourmis moy. | VND/s moy.
+GRASP   |           10 |         42 /    43.80 /         45 |                        43.80 |    43.80
+ACO     |           10 |         15 /    16.00 /         17 |                       503.20 |    15.00
 
 Bilan global sur 5 instance(s)
-Méthode   fenêtres    min / s    moyenne / s    max / s
-GRASP          100          0           5.02         25
-ACO            100          2          15.07         44
+méthode |  répétitions |       exécutions/s min / moy / max |   constructions/fourmis moy. | VND/s moy.
+GRASP   |           50 |         33 /   414.92 /       1729 |                       414.92 |   414.92
+ACO     |           50 |          6 /    38.58 /        100 |                      1221.28 |    37.62

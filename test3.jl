@@ -81,16 +81,6 @@ function ecart_pct(score, reference)
     return iszero(reference) ? 0.0 : 100 * (reference - score) / reference
 end
 
-function ecrire_csv(fichier, lignes)
-    open(fichier, "w") do io
-        println(io, join(keys(first(lignes)), ';'))
-        for ligne in lignes
-            champs = (ismissing(v) ? "" : string(v) for v in values(ligne))
-            println(io, join(champs, ';'))
-        end
-    end
-end
-
 function main(rapport::IO)
     # un seul message formater
     function afficher(texte)
@@ -111,19 +101,20 @@ function main(rapport::IO)
     essais = NamedTuple[]
     resumes = NamedTuple[]
 
-    formater("Budget nominal : %.2f s par méthode et par essai\n", BUDGET)
-    formater("GRASP séquentiel + VND : alpha = %.2f | pas de graine imposée\n",
-            ALPHA_GRASP)
-    formater("ACO + VND : p_roulette = %.2f | lot = %d | graines tirées au hasard\n",
+    ligne("Expérience 3 : comparaison GRASP et ACO à budget égal")
+    formater("Budget : %.2f s par méthode et par essai\n", BUDGET)
+    formater("GRASP : alpha = %.2f + VND\n", ALPHA_GRASP)
+    formater("ACO : p_roulette = %.2f | lot = %d + VND\n",
             P_ROULETTE_ACO, LOT_ACO)
     ligne("Répétitions par méthode et par instance : ", NB_ESSAIS)
+    ligne("Référence : meilleur score observé entre les deux méthodes")
 
     for chemin in chemins
         nom = basename(chemin)
         C, A = loadSPP(chemin)
         conflits = trouverConflits(A)
 
-        ligne("\n=== $nom ===")
+        ligne("\nInstance : ", nom)
 
         # echaufement  graine 0 n'est jamais mesurée
         lancer_grasp(C, conflits)
@@ -154,12 +145,6 @@ function main(rapport::IO)
                     temps_reel_s = mesure.temps_s,
                 ))
 
-                texte_graine = ismissing(graine) ? "-" : string(graine)
-                formater(
-                    "essai %2d | %-5s | graine ACO %10s | score %s | %.4f s\n",
-                    repetition, string(methode), texte_graine,
-                    string(mesure.score), mesure.temps_s,
-                )
             end
         end
 
@@ -172,7 +157,8 @@ function main(rapport::IO)
             )))
         end
 
-        ligne("\nRésumé de $nom — référence observée : $reference")
+        ligne("Référence : ", reference)
+        ligne("méthode | zmin | zmoy  | zmed  | zmax | écart moyen | réf.")
 
         for methode in METHODES
             groupe = filter(e -> e.methode == methode, lignes)
@@ -197,11 +183,11 @@ function main(rapport::IO)
             push!(resumes, resume)
 
             formater(
-                "%-5s | moyenne %.2f | médiane %.2f | min %s | max %s | réf. %d/%d | écart %.3f %% | temps moyen %.4f s | max %.4f s\n",
-                string(methode), resume.score_moyen, resume.score_median,
-                string(resume.score_min), string(resume.score_max),
-                resume.nb_atteintes_reference, resume.nb_essais,
-                resume.ecart_moyen_pct, resume.temps_moyen_s, resume.temps_max_s,
+                "%-7s | %4d | %5.2f | %5.2f | %4d | %11.3f %% | %d/%d\n",
+                string(methode), resume.score_min, resume.score_moyen,
+                resume.score_median, resume.score_max,
+                resume.ecart_moyen_pct, resume.nb_atteintes_reference,
+                resume.nb_essais
             )
         end
     end
@@ -225,25 +211,16 @@ function main(rapport::IO)
     ]
     sort!(bilan; by = r -> r.ecart_moyen_pct)
 
-    ligne("\n=== Bilan global — même poids pour chaque instance ===")
+    ligne("\nBilan global — même poids pour chaque instance")
+    ligne("méthode | écart moyen | référence atteinte")
     for r in bilan
         formater(
-            "%-5s | écart moyen %.3f %% | temps moyen %.4f s | référence atteinte sur %d/%d instances\n",
-            string(r.methode), r.ecart_moyen_pct, r.temps_moyen_s,
+            "%-7s | %11.3f %% | %d/%d instances\n",
+            string(r.methode), r.ecart_moyen_pct,
             r.nb_instances_avec_reference, r.nb_instances,
         )
     end
 
-    racine = joinpath(@__DIR__, "resultats_test3_0p5s")
-    mkpath(racine)
-    
-    dossier = mktempdir(racine; prefix = "campagne_", cleanup = false)
-
-    ecrire_csv(joinpath(dossier, "essais.csv"), essais)
-    ecrire_csv(joinpath(dossier, "resume_instances.csv"), resumes)
-    ecrire_csv(joinpath(dossier, "bilan_global.csv"), bilan)
-
-    ligne("\nRésultats : ", dossier)
 end
 
 

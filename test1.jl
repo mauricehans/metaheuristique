@@ -47,15 +47,6 @@ function lancer_aco(C, conflits, p, taille, graine, budget)
     )
 end
 
-function ecrire_csv(fichier, entete, lignes)
-    open(fichier, "w") do io
-        println(io, join(entete, ';'))
-        for ligne in lignes
-            println(io, join(ligne, ';'))
-        end
-    end
-end
-
 function ecart_relatif(score, reference)
     return reference == 0 ? 0.0 : 100 * (reference - score) / reference
 end
@@ -104,9 +95,13 @@ function main(rapport::IO)
     essais = NamedTuple[]
     resumes = NamedTuple[]
 
-    formater("Lot : %d | Budget : %.1f s | Graines : %s\n",
-        taille, BUDGET, string(GRAINES))
-    ligne("Probabilités testées : ", PROBABILITES)
+    ligne("Expérience 1 : influence de p_roulette")
+    formater("Budget : %.2f s par configuration\n", BUDGET)
+    ligne("Lot : ", taille, " fourmis")
+    ligne("Probabilités testées : ", join(string.(PROBABILITES), ", "))
+    ligne("Graines : ", join(string.(collect(GRAINES)), ", "))
+    ligne("Références : meilleurs scores observés par instance")
+    ligne("Rang max : classement des p_roulette selon le score maximum obtenu")
 
     for chemin in chemins
         nom = basename(chemin)
@@ -137,10 +132,6 @@ function main(rapport::IO)
                     temps = r.tempsSecondes,
                 ))
 
-                formater(
-                    "p = %.2f | graine %d | score retour %s | fourmis %d | %.3f s\n",
-                    p, graine, string(r.z), r.nbFourmis, r.tempsSecondes
-                )
             end
         end
 
@@ -162,12 +153,15 @@ function main(rapport::IO)
         maxima = [maximum(e.z for e in groupe) for groupe in groupes]
         rangs = rangs_decroissants(maxima)
 
-        ligne("\nRésumé de $nom (référence observée : $z_ref)")
+        ligne("\nInstance : ", nom)
+        ligne("Référence : ", z_ref)
+        ligne("p_roulette | zmin | zmoy  | zmed  | zmax | écart moyen | réf. | rang max | fourmis moy.")
 
         for (i, p) in enumerate(PROBABILITES)
             groupe = groupes[i]
             scores = [e.z for e in groupe]
             z_moyen = mean(scores)
+            z_median = median(scores)
             ecart_moyen = ecart_relatif(z_moyen, z_ref)
             nb_atteintes = count(==(z_ref), scores)
             fourmis_moyennes = mean(e.fourmis for e in groupe)
@@ -188,9 +182,9 @@ function main(rapport::IO)
             ))
 
             formater(
-                "p = %.2f | moyenne %.2f | min %s | max %s | rang max %.1f | référence %d/%d | écart %.3f %% | fourmis moy. %.1f\n",
-                p, z_moyen, string(minimum(scores)), string(maxima[i]),
-                rangs[i], nb_atteintes, length(scores), ecart_moyen,
+                "%10.2f | %4d | %5.2f | %5.2f | %4d | %11.3f %% | %d/%d | %8.1f | %12.1f\n",
+                p, minimum(scores), z_moyen, z_median, maxima[i],
+                ecart_moyen, nb_atteintes, length(scores), rangs[i],
                 fourmis_moyennes
             )
         end
@@ -208,10 +202,13 @@ function main(rapport::IO)
 
     classement_ecarts = sort(bilan; by = r -> r.ecart_moyen_pct)
 
-    ligne("\n=== Classement par écart moyen : plus petit = meilleur ===")
+    ligne("\nClassement global par écart moyen")
+    ligne("Place | p_roulette | écart moyen")
+    place_ecarts = 1
     for r in classement_ecarts
-        formater("p = %.2f | écart moyen : %.3f %%\n",
-            r.p, r.ecart_moyen_pct)
+        formater("%5d | %10.2f | %11.3f %%\n",
+            place_ecarts, r.p, r.ecart_moyen_pct)
+        place_ecarts += 1
     end
 
     classement_rangs = sort(bilan; by = r -> r.rang_total)
@@ -219,45 +216,15 @@ function main(rapport::IO)
     # inversion du signe  un total plus petit reçoit une meilleure place
     places = rangs_decroissants([-r.rang_total for r in classement_rangs])
 
-    ligne("\n=== Classement par somme des rangs sur les scores maximaux ===")
+    ligne("\nClassement global par somme des rangs sur les scores maxima")
+    ligne("Place | p_roulette | rang total | écart moyen")
     for (i, r) in enumerate(classement_rangs)
         formater(
-            "Place %.1f | p = %.2f | rang total %.1f | écart moyen %.3f %%\n",
+            "%5.1f | %10.2f | %10.1f | %11.3f %%\n",
             places[i], r.p, r.rang_total, r.ecart_moyen_pct
         )
     end
 
-    budget_nom = replace(string(BUDGET), "." => "p")
-    dossier = joinpath(@__DIR__, "resultats_p_roulette_lot$(taille)_$(budget_nom)s")
-    mkpath(dossier)
-
-    ecrire_csv(
-        joinpath(dossier, "essais.csv"),
-        ("instance", "taille_lot", "p_roulette", "graine", "score_retour",
-         "fourmis", "temps_s", "reference_observee", "ecart_pct"),
-        ((e.instance, e.taille, e.p, e.graine, e.z, e.fourmis, e.temps,
-          e.reference, e.ecart_pct) for e in essais),
-    )
-
-    ecrire_csv(
-        joinpath(dossier, "resume.csv"),
-        ("instance", "taille_lot", "p_roulette", "reference_observee",
-         "score_moyen", "score_min", "score_max", "rang_max",
-         "nb_atteintes_reference", "ecart_type_score", "ecart_moyen_pct",
-         "fourmis_moyennes"),
-        ((r.instance, r.taille, r.p, r.reference, r.score_moyen, r.score_min,
-          r.score_max, r.rang_max, r.nb_atteintes_reference, r.ecart_type,
-          r.ecart_moyen_pct, r.fourmis_moyennes) for r in resumes),
-    )
-
-    ecrire_csv(
-        joinpath(dossier, "classement_rangs.csv"),
-        ("place", "p_roulette", "rang_total", "ecart_moyen_pct"),
-        ((places[i], r.p, r.rang_total, r.ecart_moyen_pct)
-         for (i, r) in enumerate(classement_rangs)),
-    )
-
-    ligne("\nRésultats : ", dossier)
 end
 
 #  remplace le compte rendu du test précédent
